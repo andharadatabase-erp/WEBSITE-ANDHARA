@@ -245,7 +245,7 @@ export default function HeroSection() {
               <div className="relative rounded-2xl bg-white border border-slate-200 p-2 sm:p-3 shadow-md overflow-hidden group">
                 <div
                   onClick={toggleMute}
-                  className="relative h-72 sm:h-96 lg:h-[420px] w-full rounded-xl overflow-hidden bg-slate-900 cursor-pointer select-none"
+                  className="relative aspect-video lg:h-[400px] w-full rounded-xl overflow-hidden bg-slate-900 cursor-pointer select-none"
                 >
                   {/* Real Hero Video */}
                   <video
@@ -261,44 +261,32 @@ export default function HeroSection() {
                   />
 
                   {/* Gradient Shadow Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-slate-900/20 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30 pointer-events-none" />
 
                   {/* Live Workshop Indicator Top Badge */}
-                  <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-slate-900/85 text-white backdrop-blur-md text-[10px] sm:text-[11px] font-bold border border-slate-700 pointer-events-none">
+                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-slate-900/85 text-white backdrop-blur-md text-[10px] sm:text-[11px] font-bold border border-slate-700 pointer-events-none">
                     <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-emerald-500" />
                     </span>
-                    <span>Video Real Workshop Cirebon</span>
+                    <span>Video Real Workshop</span>
                   </div>
 
-                  {/* Mobile Tap-to-Unmute Pill Banner */}
-                  {isMuted && (
-                    <button
-                      type="button"
-                      onClick={toggleMute}
-                      className="absolute bottom-16 sm:bottom-20 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-4 py-2 sm:py-2.5 rounded-full bg-slate-900/90 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm border border-slate-600 shadow-2xl backdrop-blur-md active:scale-95 transition-all cursor-pointer whitespace-nowrap"
-                    >
-                      <VolumeX className="w-4 h-4 text-emerald-400 animate-pulse" />
-                      <span>Tap untuk Nyalakan Suara 🔊</span>
-                    </button>
-                  )}
-
                   {/* Video Play / Mute Controls */}
-                  <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 flex items-center gap-1.5 z-20">
+                  <div className="absolute top-2 right-2 sm:top-3 sm:right-3 flex items-center gap-1.5 z-20">
                     <button
                       type="button"
                       onClick={togglePlay}
-                      className="p-2 rounded-full bg-slate-900/85 hover:bg-slate-800 text-white backdrop-blur-md border border-slate-700 transition cursor-pointer"
+                      className="p-1.5 sm:p-2 rounded-full bg-slate-900/85 hover:bg-slate-800 text-white backdrop-blur-md border border-slate-700 transition cursor-pointer"
                       title={isPlaying ? 'Jeda Video' : 'Putar Video'}
                       aria-label="Play/Pause"
                     >
-                      {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                      {isPlaying ? <Pause className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
                     </button>
                     <button
                       type="button"
                       onClick={toggleMute}
-                      className={`p-2 rounded-full backdrop-blur-md border transition cursor-pointer flex items-center justify-center ${
+                      className={`p-1.5 sm:p-2 rounded-full backdrop-blur-md border transition cursor-pointer flex items-center justify-center ${
                         isMuted
                           ? 'bg-slate-900/85 text-white border-slate-700'
                           : 'bg-emerald-600 text-white border-emerald-500 shadow-md'
@@ -306,22 +294,34 @@ export default function HeroSection() {
                       title={isMuted ? 'Nyalakan Suara' : 'Bisukan Suara'}
                       aria-label="Mute/Unmute"
                     >
-                      {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-white" />}
+                      {isMuted ? <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />}
                     </button>
                   </div>
 
-                  {/* Bottom Video Info Badge */}
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 p-2.5 sm:p-3 rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200 text-slate-900 shadow-sm">
-                    <div className="flex items-center justify-between">
+                  {/* Center Tap-to-Unmute Pill Banner (cleanly centered) */}
+                  {isMuted && (
+                    <button
+                      type="button"
+                      onClick={toggleMute}
+                      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-900/90 hover:bg-slate-900 text-white font-bold text-[11px] sm:text-xs border border-slate-600 shadow-2xl backdrop-blur-md active:scale-95 transition-all cursor-pointer whitespace-nowrap"
+                    >
+                      <VolumeX className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+                      <span>Tap untuk Suara 🔊</span>
+                    </button>
+                  )}
+
+                  {/* Bottom Video Info Sleek Gradient Bar (unobtrusive, fully visible video) */}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-2.5 sm:p-3 pointer-events-none">
+                    <div className="flex items-center justify-between text-white">
                       <div>
-                        <span className="text-[9px] sm:text-[10px] font-bold uppercase text-blue-700 tracking-wider">
-                          Pabrik Langsung
+                        <span className="text-[9px] sm:text-[10px] font-bold uppercase text-emerald-400 tracking-wider block">
+                          Pabrik Langsung Cirebon
                         </span>
-                        <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
-                          CV Andhara Konveksi Cirebon
+                        <h4 className="text-xs sm:text-sm font-bold text-white drop-shadow truncate">
+                          CV Andhara Konveksi
                         </h4>
                       </div>
-                      <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold border border-blue-200 shrink-0">
+                      <span className="text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full bg-blue-600/90 text-white font-semibold backdrop-blur-sm border border-blue-400/30 shrink-0">
                         Mesin In-House
                       </span>
                     </div>
@@ -329,8 +329,8 @@ export default function HeroSection() {
                 </div>
 
                 {/* Machine Mini Preview Strip below Video */}
-                <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mt-2 sm:mt-3 pt-0.5">
-                  <div className="relative h-16 sm:h-20 rounded-lg overflow-hidden border border-slate-200 group/item">
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mt-2 sm:mt-2.5 pt-0.5">
+                  <div className="relative h-14 sm:h-18 rounded-lg overflow-hidden border border-slate-200 group/item">
                     <Image
                       src="/images/workshop/mesin-bordir-tajima.jpg"
                       alt="Mesin Bordir Komputer"
@@ -343,7 +343,7 @@ export default function HeroSection() {
                     </div>
                   </div>
 
-                  <div className="relative h-16 sm:h-20 rounded-lg overflow-hidden border border-slate-200 group/item">
+                  <div className="relative h-14 sm:h-18 rounded-lg overflow-hidden border border-slate-200 group/item">
                     <Image
                       src="/images/workshop/mesin-printing-sublim.jpg"
                       alt="Mesin Sublime Printing"
@@ -356,7 +356,7 @@ export default function HeroSection() {
                     </div>
                   </div>
 
-                  <div className="relative h-16 sm:h-20 rounded-lg overflow-hidden border border-slate-200 group/item">
+                  <div className="relative h-14 sm:h-18 rounded-lg overflow-hidden border border-slate-200 group/item">
                     <Image
                       src="/images/workshop/workshop-sewing.webp"
                       alt="Workshop Penjahitan"
@@ -369,10 +369,21 @@ export default function HeroSection() {
                     </div>
                   </div>
                 </div>
+
+                {/* Mobile-Only Workshop Trust Bar (cleanly stacked below thumbnails, NO overlapping!) */}
+                <div className="sm:hidden mt-2 pt-2 border-t border-slate-100 flex items-center gap-2.5">
+                  <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center font-bold shrink-0">
+                    <Award className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-bold text-slate-900">Workshop & Garment Cirebon</p>
+                    <p className="text-[10px] text-slate-500">Terbuka untuk kunjungan pabrik & cek sampel</p>
+                  </div>
+                </div>
               </div>
 
-              {/* Floating verified badge */}
-              <div className="absolute -bottom-3 -left-2 sm:-bottom-4 sm:-left-6 bg-white border border-slate-200 rounded-xl p-2.5 sm:p-3 shadow-lg flex items-center gap-2.5 sm:gap-3">
+              {/* Desktop Floating verified badge (hidden on mobile to prevent overlapping) */}
+              <div className="hidden sm:flex absolute -bottom-4 -left-6 bg-white border border-slate-200 rounded-xl p-2.5 sm:p-3 shadow-lg items-center gap-2.5 sm:gap-3 z-10">
                 <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center font-bold shrink-0">
                   <Award className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
