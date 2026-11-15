@@ -35,6 +35,16 @@ export const metadata: Metadata = {
     "Pabrik Seragam Jawa Barat",
   ],
   authors: [{ name: "CV ANDHARA KONVEKSI" }],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/images/andhara-logo.png", type: "image/png" },
+    ],
+    apple: [
+      { url: "/images/andhara-logo.png" },
+    ],
+    shortcut: ["/favicon.ico"],
+  },
 };
 
 export default function RootLayout({
