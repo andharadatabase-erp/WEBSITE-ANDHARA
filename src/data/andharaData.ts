@@ -412,7 +412,7 @@ export const CLIENTS: ClientItem[] = [
     name: 'PT Astra International Tbk',
     category: 'perusahaan',
     categoryLabel: 'Korporasi Swasta',
-    logo: '/images/clients/logo-astra.svg',
+    logo: '/images/clients/logo-astra.png',
     description: 'Kemeja PDH & Rompi Divisi Astra',
   },
   {
@@ -468,7 +468,7 @@ export const CLIENTS: ClientItem[] = [
     name: 'Institut Teknologi Bandung (ITB)',
     category: 'kampus',
     categoryLabel: 'Institut Negeri',
-    logo: '/images/clients/logo-itb.svg',
+    logo: '/images/clients/logo-itb.png',
     description: 'Jaket Himpunan & Kemeja Angkatan ITB',
   },
   {
@@ -476,7 +476,7 @@ export const CLIENTS: ClientItem[] = [
     name: 'Universitas Padjadjaran (UNPAD)',
     category: 'kampus',
     categoryLabel: 'Perguruan Tinggi',
-    logo: '/images/clients/logo-unpad.svg',
+    logo: '/images/clients/logo-unpad.png',
     description: 'Kemeja BEM Kema & Jas Almamater',
   },
   {
