@@ -13,11 +13,11 @@ export default function ProductCatalog() {
   const categories = [
     { id: 'all', label: 'Semua Produk' },
     { id: 'kemeja', label: 'Kemeja PDH / PDL' },
-    { id: 'kampus', label: 'Jas Almamater & Toga' },
+    { id: 'kampus', label: 'Jas Almamater' },
+    { id: 'seragam', label: 'Wearpack & Seragam' },
     { id: 'jaket', label: 'Jaket & Varsity' },
     { id: 'jersey', label: 'Jersey Full Sublime' },
     { id: 'kaos', label: 'Kaos & Polo Sablon' },
-    { id: 'seragam', label: 'Batik & Olahraga' },
   ];
 
   const filteredProducts =

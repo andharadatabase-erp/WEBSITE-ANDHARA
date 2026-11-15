@@ -180,15 +180,15 @@ export const PRODUCTS: ProductItem[] = [
     tag: "Spesialis Kampus"
   },
   {
-    id: "toga-wisuda",
-    name: "Toga Wisuda Lengkap & Samir",
-    category: "kampus",
-    description: "Setelan toga wisuda sarjana, magister, doktor, hingga wisuda TK/SD. Lengkap dengan jubah wisuda, topi segi lima/empat, selendang samir, dan medali cor.",
-    recommendedFabrics: ["Bestway Halus", "Kain Satin", "Kain Beludru Velvet"],
-    minOrder: "30 Pcs",
+    id: "wearpack-safety",
+    name: "Wearpack Safety K3 & Coverall Proyek",
+    category: "seragam",
+    description: "Wearpack safety terusan (coverall) & stelan safety lapangan untuk tambang, pabrik, bengkel, dan teknisi proyek dengan pita reflektor scotlite menyala.",
+    recommendedFabrics: ["American Drill 1919", "Japan Drill", "Ripstop Tornado", "Twill Cotton"],
+    minOrder: "24 Pcs",
     image: "/images/catalog/knv-005.jpg?v=andhara",
-    features: ["Jubah Adem & Jatuh Rapi", "Topi Toga Kuncir Berkualitas", "Samir & Kalung Medali Logam / Bordir"],
-    tag: "Wisuda Lengkap"
+    features: ["Pita Reflektor Scotlite 3M Menyala", "Resleting Besi Double Slider & Bar-Tack", "Bordir Komputer Logo K3 & Bendera RI"],
+    tag: "Standar K3 Safety"
   },
   {
     id: "jaket-varsity",
@@ -223,24 +223,24 @@ export const PRODUCTS: ProductItem[] = [
     features: ["Sablon DTF High-Res atau Plastisol", "Jahitan Rantai Pundak Standar Distro", "Bahan 100% Katun Adem Menyerap Keringat"],
   },
   {
-    id: "seragam-batik-olahraga",
-    name: "Seragam Batik & Setelan Olahraga Sekolah",
+    id: "seragam-olahraga",
+    name: "Setelan Training & Olahraga Sekolah",
     category: "seragam",
-    description: "Seragam batik identitas khusus instansi / sekolah serta setelan training olahraga kaos plus celana lotto/diadora untuk SD, SMP, SMA, dan instansi.",
-    recommendedFabrics: ["Batik Katun Prima / Sanwos", "Kaos TC + Celana Lotto / Diadora"],
-    minOrder: "50 Pcs",
+    description: "Setelan training olahraga kaos plus celana lotto/diadora untuk instansi pemerintah, BUMN, SD, SMP, SMA, dan universitas.",
+    recommendedFabrics: ["Kaos PE / TC Tebal", "Celana Lotto Super / Diadora", "Dry-Fit"],
+    minOrder: "30 Pcs",
     image: "/images/catalog/stelan-olahraga-sma.jpg?v=andhara",
-    features: ["Pola Batik Custom Logo Sekolah", "Setelan Training Tahan Robek", "Warna Cerah Sesuai Identitas Sekolah"],
+    features: ["Setelan Training Tahan Robek", "Warna Cerah Awet Dicuci", "Bordir & Sablon Identitas Sekolah / Instansi"],
   },
   {
-    id: "rompi-wearpack",
-    name: "Rompi Komunitas & Wearpack Safety K3",
+    id: "rompi-tactical",
+    name: "Rompi Lapangan Tactical & Komunitas",
     category: "seragam",
-    description: "Rompi lapangan organisasi dengan banyak saku (tactical vest) serta wearpack safety tambang/bengkel dengan pita reflektor fosfor menyala.",
+    description: "Rompi lapangan organisasi dengan banyak saku (tactical vest), rompi dinas, dan rompi relawan dengan furing jaring adem dan bahan tahan gesekan.",
     recommendedFabrics: ["Ripstop Tornado", "American Drill", "Taslan Milky"],
     minOrder: "24 Pcs",
     image: "/images/catalog/rompi.jpg?v=andhara",
-    features: ["Scotlite 3M / Reflektor Cahaya", "Saku Fungsional & Jahitan Bar-Tack", "Bordir K3 & Bendera Merah Putih"],
+    features: ["Multi-Pocket Fungsional Serbaguna", "Furing Jaring Adem Anti Gerah", "Bordir Komputer & Velcro Custom"],
   }
 ];
 
@@ -431,6 +431,22 @@ export const CLIENTS: ClientItem[] = [
     categoryLabel: 'Kementerian RI',
     logo: '/images/clients/logo-kemenkeu.svg',
     description: 'Kemeja Resmi & Jaket Delegasi Kemenkeu',
+  },
+  {
+    id: 'pemkab-cirebon',
+    name: 'Pemerintah Kabupaten Cirebon',
+    category: 'instansi',
+    categoryLabel: 'Pemerintah Daerah',
+    logo: '/images/clients/logo-pemkab-cirebon.png',
+    description: 'Seragam Dinas Pemda, Kemeja PDH & Rompi Kegiatan Lapangan',
+  },
+  {
+    id: 'pemkab-kuningan',
+    name: 'Pemerintah Kabupaten Kuningan',
+    category: 'instansi',
+    categoryLabel: 'Pemerintah Daerah',
+    logo: '/images/clients/logo-pemkab-kuningan.png',
+    description: 'Seragam Batik Daerah, Kemeja Dinas & Polo Event Pemda',
   },
   {
     id: 'pupr',
