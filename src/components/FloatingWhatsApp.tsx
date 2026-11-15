@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { COMPANY_INFO } from '@/data/andharaData';
-import { MessageCircle, X, Send } from 'lucide-react';
+import { X, Send } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 
 export default function FloatingWhatsApp() {
   const [isOpen, setIsOpen] = useState(false);
@@ -120,7 +121,7 @@ export default function FloatingWhatsApp() {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
           <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-100" />
         </span>
-        <MessageCircle className="w-5 h-5 fill-white text-emerald-600" />
+        <WhatsAppIcon className="w-5 h-5 text-white" />
         <span className="hidden sm:inline">Konsultasi WA</span>
       </button>
     </div>

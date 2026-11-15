@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { COMPANY_INFO } from '@/data/andharaData';
-import { Menu, X, PhoneCall, ChevronRight, MapPin, Clock } from 'lucide-react';
+import { Menu, X, ChevronRight } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -24,49 +25,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm border-b border-slate-200 transition-all">
-      {/* 1. Top Bar: Sleek Dark-Slate Utility Header */}
-      <div className="bg-slate-900 text-slate-300 text-xs py-1.5 sm:py-2 px-3 sm:px-6 lg:px-8 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
-          
-          {/* Left Info: Factory status & location */}
-          <div className="flex items-center gap-2 sm:gap-4 text-[11px] sm:text-xs">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-400 whitespace-nowrap">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Pabrik Tangan Pertama Cirebon
-            </span>
-            <span className="hidden md:inline text-slate-700">|</span>
-            <span className="hidden md:inline-flex items-center gap-1 text-slate-300 whitespace-nowrap">
-              <MapPin className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-              Workshop Cirebon
-            </span>
-            <span className="hidden xl:inline text-slate-700">|</span>
-            <span className="hidden xl:inline text-slate-400 whitespace-nowrap">
-              Bordir, Sablon DTF & Sublime In-House
-            </span>
-          </div>
-
-          {/* Right Info: Working Hours & Direct Hotline */}
-          <div className="flex items-center gap-2 sm:gap-4 text-[11px] sm:text-xs whitespace-nowrap">
-            <div className="hidden sm:flex items-center gap-1.5 text-slate-400">
-              <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <span>{COMPANY_INFO.businessHours}</span>
-            </div>
-            <span className="hidden sm:inline text-slate-700">|</span>
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-semibold transition"
-            >
-              <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-              <span>{COMPANY_INFO.whatsappFormatted}</span>
-            </a>
-          </div>
-
-        </div>
-      </div>
-
-      {/* 2. Main Navbar: Clean, Professional & Mobile-Friendly */}
+      {/* Main Navbar: Clean, Professional & Mobile-Friendly */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20 gap-3">
           
@@ -120,7 +79,7 @@ export default function Navbar() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition active:scale-95 whitespace-nowrap"
               >
-                <PhoneCall className="w-4 h-4 shrink-0" />
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>Konsultasi WA</span>
               </a>
             </div>
@@ -169,7 +128,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm text-center shadow-md active:scale-95 transition"
             >
-              <PhoneCall className="w-4 h-4 shrink-0" />
+              <WhatsAppIcon className="w-4 h-4 shrink-0" />
               <span>Chat WhatsApp Marketing (Fast Response)</span>
             </a>
           </div>

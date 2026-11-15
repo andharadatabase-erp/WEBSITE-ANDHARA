@@ -1,6 +1,7 @@
 import { ORDER_STEPS, COMPANY_INFO } from '@/data/andharaData';
 import ScrollReveal from '@/components/ScrollReveal';
-import { ArrowRight, MessageSquare, Truck, Clock } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
+import { ArrowRight, Truck, Clock } from 'lucide-react';
 
 export default function WorkflowSection() {
   const waUrl = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(
@@ -83,7 +84,7 @@ export default function WorkflowSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm shadow-sm shrink-0 transition"
             >
-              <MessageSquare className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4 shrink-0" />
               <span>Mulai Konsultasi Sekarang</span>
             </a>
           </div>

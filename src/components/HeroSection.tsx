@@ -3,13 +3,12 @@
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { COMPANY_INFO } from '@/data/andharaData';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import {
   CheckCircle2,
   ArrowRight,
-  MessageSquare,
   Sparkles,
   Factory,
-  Award,
   Volume2,
   VolumeX,
   Play,
@@ -211,7 +210,7 @@ export default function HeroSection() {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition"
               >
-                <MessageSquare className="w-5 h-5 shrink-0" />
+                <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span>Minta Penawaran Harga</span>
               </a>
 
@@ -241,7 +240,7 @@ export default function HeroSection() {
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               
-              {/* Main Card with Real Workshop Video Player */}
+              {/* Main Card with Real Video Player */}
               <div className="relative rounded-2xl bg-white border border-slate-200 p-2 sm:p-3 shadow-md overflow-hidden group">
                 <div
                   onClick={toggleMute}
@@ -263,13 +262,13 @@ export default function HeroSection() {
                   {/* Gradient Shadow Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30 pointer-events-none" />
 
-                  {/* Live Workshop Indicator Top Badge */}
+                  {/* Live Factory Indicator Top Badge */}
                   <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-slate-900/85 text-white backdrop-blur-md text-[10px] sm:text-[11px] font-bold border border-slate-700 pointer-events-none">
                     <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-emerald-500" />
                     </span>
-                    <span>Video Real Workshop</span>
+                    <span>Video Real Produksi</span>
                   </div>
 
                   {/* Video Play / Mute Controls */}
@@ -315,7 +314,7 @@ export default function HeroSection() {
                     <div className="flex items-center justify-between text-white">
                       <div>
                         <span className="text-[9px] sm:text-[10px] font-bold uppercase text-emerald-400 tracking-wider block">
-                          Pabrik Langsung Cirebon
+                          Pabrik Langsung
                         </span>
                         <h4 className="text-xs sm:text-sm font-bold text-white drop-shadow truncate">
                           CV Andhara Konveksi
@@ -359,7 +358,7 @@ export default function HeroSection() {
                   <div className="relative h-14 sm:h-18 rounded-lg overflow-hidden border border-slate-200 group/item">
                     <Image
                       src="/images/workshop/workshop-sewing.webp"
-                      alt="Workshop Penjahitan"
+                      alt="Lini Penjahitan"
                       fill
                       sizes="(max-width: 768px) 30vw, 150px"
                       className="object-cover group-hover/item:scale-110 transition-transform"
@@ -368,28 +367,6 @@ export default function HeroSection() {
                       <span className="text-[9px] sm:text-[10px] font-bold text-white line-clamp-1">Jahit Garment</span>
                     </div>
                   </div>
-                </div>
-
-                {/* Mobile-Only Workshop Trust Bar (cleanly stacked below thumbnails, NO overlapping!) */}
-                <div className="sm:hidden mt-2 pt-2 border-t border-slate-100 flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center font-bold shrink-0">
-                    <Award className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-bold text-slate-900">Workshop & Garment Cirebon</p>
-                    <p className="text-[10px] text-slate-500">Terbuka untuk kunjungan pabrik & cek sampel</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Desktop Floating verified badge (hidden on mobile to prevent overlapping) */}
-              <div className="hidden sm:flex absolute -bottom-4 -left-6 bg-white border border-slate-200 rounded-xl p-2.5 sm:p-3 shadow-lg items-center gap-2.5 sm:gap-3 z-10">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center font-bold shrink-0">
-                  <Award className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-slate-900">Workshop Cirebon</p>
-                  <p className="text-[10px] sm:text-[11px] text-slate-500">Terbuka untuk kunjungan & cek sampel</p>
                 </div>
               </div>
 

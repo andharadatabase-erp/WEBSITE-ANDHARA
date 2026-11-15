@@ -4,7 +4,8 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { PRODUCTS, COMPANY_INFO } from '@/data/andharaData';
 import ScrollReveal from '@/components/ScrollReveal';
-import { Sparkles, MessageSquare, Check, Tag } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
+import { Sparkles, Check, Tag } from 'lucide-react';
 
 export default function ProductCatalog() {
   const [activeTab, setActiveTab] = useState<string>('all');
@@ -143,7 +144,7 @@ export default function ProductCatalog() {
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-white hover:bg-emerald-600 text-slate-800 hover:text-white font-bold text-xs sm:text-sm border border-slate-300 hover:border-emerald-600 transition-all duration-200"
                   >
-                    <MessageSquare className="w-4 h-4 text-emerald-600 group-hover:text-white" />
+                    <WhatsAppIcon className="w-4 h-4 text-emerald-600 group-hover:text-white" />
                     <span>Tanya Harga Produk Ini</span>
                   </a>
                 </div>

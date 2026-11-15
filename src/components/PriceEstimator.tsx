@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { COMPANY_INFO } from '@/data/andharaData';
 import ScrollReveal from '@/components/ScrollReveal';
-import { Calculator, MessageSquare, CheckCircle } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
+import { Calculator, CheckCircle } from 'lucide-react';
 
 interface ProductOption {
   id: string;
@@ -304,7 +305,7 @@ Mohon informasi jadwal antrean produksi & konsultasi desain mockupnya. Terima ka
                     rel="noopener noreferrer"
                     className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition-all text-center"
                   >
-                    <MessageSquare className="w-4 h-4 shrink-0" />
+                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
                     <span>Kirim Rincian ke WhatsApp</span>
                   </a>
                   <p className="text-[11px] text-slate-500 text-center mt-2">
