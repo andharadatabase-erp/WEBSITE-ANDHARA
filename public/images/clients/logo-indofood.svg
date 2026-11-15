@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120" fill="none">
+  <!-- Indofood Script Logo -->
+  <g transform="translate(15, 25)">
+    <!-- Red Accent Top Wave -->
+    <path d="M10 20 Q 80 5, 160 18 Q 240 30, 320 15" stroke="#E30613" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="25" y="75" font-family="'Geist', 'Segoe UI', Arial, sans-serif" font-size="52" font-style="italic" font-weight="900" fill="#004A99" letter-spacing="2">Indofood</text>
+  <text x="28" y="98" font-family="'Geist', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#E30613" letter-spacing="3">CBP SUKSES MAKMUR</text>
+</svg>

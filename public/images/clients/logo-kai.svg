@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120" fill="none">
+  <!-- KAI Modern Logo -->
+  <g transform="translate(20, 20)">
+    <!-- K Orange -->
+    <path d="M5 10 L25 10 L25 70 L5 70 Z" fill="#F47920"/>
+    <path d="M48 10 L25 40 L50 70 L68 70 L40 40 L65 10 Z" fill="#F47920"/>
+    <!-- A Blue -->
+    <path d="M85 10 L70 70 L86 70 L91 48 L108 48 L113 70 L129 70 L114 10 Z M94 36 L100 18 L105 36 Z" fill="#2D3192"/>
+    <!-- I Blue -->
+    <path d="M135 10 L153 10 L153 70 L135 70 Z" fill="#2D3192"/>
+  </g>
+  <text x="195" y="55" font-family="'Geist', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="900" fill="#2D3192" letter-spacing="2">KERETA API</text>
+  <text x="195" y="80" font-family="'Geist', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#F47920" letter-spacing="2">INDONESIA</text>
+</svg>

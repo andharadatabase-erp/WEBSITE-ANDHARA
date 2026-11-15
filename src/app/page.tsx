@@ -1,5 +1,6 @@
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
+import ClientsSection from '@/components/ClientsSection';
 import FacilitySection from '@/components/FacilitySection';
 import ProductCatalog from '@/components/ProductCatalog';
 import FabricGuide from '@/components/FabricGuide';
@@ -21,7 +22,10 @@ export default function Home() {
         {/* 1. Hero Section */}
         <HeroSection />
 
-        {/* 2. In-House Manufacturing Facilities */}
+        {/* 2. Client & Corporate Partners Showcase */}
+        <ClientsSection />
+
+        {/* 3. In-House Manufacturing Facilities */}
         <FacilitySection />
 
         {/* 3. Product Catalog */}

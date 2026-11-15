@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120" fill="none">
+  <!-- UGM Emblem -->
+  <g transform="translate(15, 10)">
+    <!-- Pentagon Outer -->
+    <polygon points="50,5 95,38 78,88 22,88 5,38" fill="#F4B400" stroke="#0C3470" stroke-width="3"/>
+    <!-- Sun rays & Center symbol -->
+    <circle cx="50" cy="50" r="28" fill="#FFFFFF" stroke="#0C3470" stroke-width="2"/>
+    <circle cx="50" cy="50" r="16" fill="#F4B400"/>
+    <circle cx="50" cy="50" r="8" fill="#0C3470"/>
+    <!-- Radiating triangles -->
+    <polygon points="50,26 47,34 53,34" fill="#0C3470"/>
+    <polygon points="50,74 47,66 53,66" fill="#0C3470"/>
+    <polygon points="26,50 34,47 34,53" fill="#0C3470"/>
+    <polygon points="74,50 66,47 66,53" fill="#0C3470"/>
+  </g>
+  <!-- UGM Typography -->
+  <text x="130" y="58" font-family="'Geist', 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="900" fill="#0C3470" letter-spacing="2">UNIVERSITAS</text>
+  <text x="130" y="88" font-family="'Geist', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="800" fill="#F4B400" letter-spacing="3">GADJAH MADA</text>
+</svg>

@@ -340,3 +340,175 @@ export const FAQS = [
     a: "Ya, kami melayani pemesanan dari seluruh Indonesia (Jawa, Sumatera, Kalimantan, Sulawesi, hingga Papua). Kami bekerjasama dengan berbagai kargo darat, laut, dan udara terpercaya (Indah Cargo, J&T Cargo, KALOG, Baraka, Dakota) dengan ongkos kirim bersahabat."
   }
 ];
+
+export interface ClientItem {
+  id: string;
+  name: string;
+  category: 'instansi' | 'perusahaan' | 'kampus';
+  categoryLabel: string;
+  logo: string;
+  description: string;
+}
+
+export const CLIENTS: ClientItem[] = [
+  {
+    id: 'pln',
+    name: 'PT PLN (Persero)',
+    category: 'instansi',
+    categoryLabel: 'BUMN Energi',
+    logo: '/images/clients/logo-pln.svg',
+    description: 'Seragam Dinas Lapangan & Kemeja Proyek',
+  },
+  {
+    id: 'pertamina',
+    name: 'PT Pertamina (Persero)',
+    category: 'instansi',
+    categoryLabel: 'BUMN Migas',
+    logo: '/images/clients/logo-pertamina.svg',
+    description: 'Wearpack & Kemeja PDH Safety',
+  },
+  {
+    id: 'mandiri',
+    name: 'PT Bank Mandiri (Persero) Tbk',
+    category: 'instansi',
+    categoryLabel: 'BUMN Perbankan',
+    logo: '/images/clients/logo-mandiri.svg',
+    description: 'Polo Shirt & Jaket Event Mandiri',
+  },
+  {
+    id: 'telkom',
+    name: 'PT Telkom Indonesia Tbk',
+    category: 'instansi',
+    categoryLabel: 'BUMN Telco',
+    logo: '/images/clients/logo-telkom.png',
+    description: 'Kemeja Kerja & Rompi Lapangan Telkom',
+  },
+  {
+    id: 'kai',
+    name: 'PT Kereta Api Indonesia (KAI)',
+    category: 'instansi',
+    categoryLabel: 'BUMN Transportasi',
+    logo: '/images/clients/logo-kai.svg',
+    description: 'Kemeja Operasional & Polo Bordir',
+  },
+  {
+    id: 'bjb',
+    name: 'PT Bank BJB Tbk',
+    category: 'instansi',
+    categoryLabel: 'Perbankan Daerah',
+    logo: '/images/clients/logo-bjb.svg',
+    description: 'Seragam Gathering & Kemeja PDH',
+  },
+  {
+    id: 'kemenkeu',
+    name: 'Kementerian Keuangan RI',
+    category: 'instansi',
+    categoryLabel: 'Kementerian RI',
+    logo: '/images/clients/logo-kemenkeu.svg',
+    description: 'Kemeja Resmi & Jaket Delegasi',
+  },
+  {
+    id: 'astra',
+    name: 'PT Astra International Tbk',
+    category: 'perusahaan',
+    categoryLabel: 'Korporasi Swasta',
+    logo: '/images/clients/logo-astra.svg',
+    description: 'Kemeja PDH & Rompi Divisi Astra',
+  },
+  {
+    id: 'gojek',
+    name: 'Gojek Indonesia',
+    category: 'perusahaan',
+    categoryLabel: 'Tech Decacorn',
+    logo: '/images/clients/logo-gojek.svg',
+    description: 'Jaket Bomber Komunitas & Jersey Event',
+  },
+  {
+    id: 'indofood',
+    name: 'PT Indofood CBP Tbk',
+    category: 'perusahaan',
+    categoryLabel: 'F&B FMCG',
+    logo: '/images/clients/logo-indofood.svg',
+    description: 'Seragam Pabrik & Kaos Gathering',
+  },
+  {
+    id: 'bajamulti',
+    name: 'PT Baja Multi Mandiri',
+    category: 'perusahaan',
+    categoryLabel: 'Industri Manufaktur',
+    logo: '/images/clients/logo-bajamulti.svg',
+    description: 'Wearpack Coverall Safety Proyek',
+  },
+  {
+    id: 'lifesport',
+    name: 'Lifesport Gear',
+    category: 'perusahaan',
+    categoryLabel: 'Apparel Olahraga',
+    logo: '/images/clients/logo-lifesport.svg',
+    description: 'Jersey Full Sublime Dryfit Milano',
+  },
+  {
+    id: 'ui',
+    name: 'Universitas Indonesia (UI)',
+    category: 'kampus',
+    categoryLabel: 'Perguruan Tinggi',
+    logo: '/images/clients/logo-ui.svg',
+    description: 'Jas Almamater & Kemeja BEM UI',
+  },
+  {
+    id: 'ugm',
+    name: 'Universitas Gadjah Mada (UGM)',
+    category: 'kampus',
+    categoryLabel: 'Perguruan Tinggi',
+    logo: '/images/clients/logo-ugm.svg',
+    description: 'Kemeja PDH Himpunan & Rompi BEM UGM',
+  },
+  {
+    id: 'itb',
+    name: 'Institut Teknologi Bandung (ITB)',
+    category: 'kampus',
+    categoryLabel: 'Institut Negeri',
+    logo: '/images/clients/logo-itb.svg',
+    description: 'Jaket Himpunan & Kemeja Angkatan ITB',
+  },
+  {
+    id: 'unpad',
+    name: 'Universitas Padjadjaran (UNPAD)',
+    category: 'kampus',
+    categoryLabel: 'Perguruan Tinggi',
+    logo: '/images/clients/logo-unpad.svg',
+    description: 'Kemeja BEM Kema & Jas Almamater',
+  },
+  {
+    id: 'upi',
+    name: 'Universitas Pendidikan Indonesia (UPI)',
+    category: 'kampus',
+    categoryLabel: 'Universitas Negeri',
+    logo: '/images/clients/logo-upi.svg',
+    description: 'Toga Wisuda Lengkap & Seragam UKM',
+  },
+  {
+    id: 'unjani',
+    name: 'Universitas Jenderal Achmad Yani',
+    category: 'kampus',
+    categoryLabel: 'Perguruan Tinggi',
+    logo: '/images/clients/logo-unjani.png',
+    description: 'Jas Dokter Muda & Seragam FK UNJANI',
+  },
+  {
+    id: 'unpam',
+    name: 'Universitas Pamulang (UNPAM)',
+    category: 'kampus',
+    categoryLabel: 'Perguruan Tinggi',
+    logo: '/images/clients/logo-unpam.png',
+    description: 'Jas Almamater Ribuan Mahasiswa UNPAM',
+  },
+  {
+    id: 'ulbi',
+    name: 'Universitas Logistik & Bisnis (ULBI)',
+    category: 'kampus',
+    categoryLabel: 'Perguruan Tinggi',
+    logo: '/images/clients/logo-ulbi.png',
+    description: 'PDH Taruna Logistik & Rompi Kampus',
+  },
+];

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120" fill="none">
+  <!-- PLN Symbol: Yellow rounded diamond with red lightning & cyan waves -->
+  <g transform="translate(15, 10)">
+    <rect x="5" y="5" width="90" height="90" rx="18" fill="#FFD100" stroke="#0090D0" stroke-width="3"/>
+    <!-- Cyan waves -->
+    <path d="M15 70 Q 30 62, 45 70 T 75 70 T 90 70" stroke="#0090D0" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M15 78 Q 30 70, 45 78 T 75 78 T 90 78" stroke="#0090D0" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <!-- Red Lightning -->
+    <polygon points="56,15 28,52 48,52 38,82 72,42 52,42" fill="#E30613"/>
+  </g>
+  <!-- PLN Typography -->
+  <text x="130" y="70" font-family="'Geist', 'Segoe UI', Arial, sans-serif" font-size="52" font-weight="900" fill="#0090D0" letter-spacing="4">PLN</text>
+  <text x="132" y="92" font-family="'Geist', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#E30613" letter-spacing="2">PERSERO</text>
+</svg>

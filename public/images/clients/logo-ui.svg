@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120" fill="none">
+  <!-- UI Makara Emblem -->
+  <g transform="translate(15, 10)">
+    <circle cx="50" cy="50" r="45" fill="#FFE000" stroke="#000000" stroke-width="2"/>
+    <!-- Tree of Life & Water Branch (Makara stylized) -->
+    <path d="M50 20 C42 30 35 45 35 60 C35 75 45 80 50 85 C55 80 65 75 65 60 C65 45 58 30 50 20 Z" fill="#000000"/>
+    <circle cx="50" cy="38" r="8" fill="#FFE000"/>
+    <!-- Leaves/Branches -->
+    <path d="M35 55 C25 50 20 40 22 35 C28 35 34 45 36 50 Z" fill="#000000"/>
+    <path d="M65 55 C75 50 80 40 78 35 C72 35 66 45 64 50 Z" fill="#000000"/>
+    <path d="M36 68 C25 68 18 60 18 55 C25 55 33 60 36 65 Z" fill="#000000"/>
+    <path d="M64 68 C75 68 82 60 82 55 C75 55 67 60 64 65 Z" fill="#000000"/>
+    <!-- Base text or ripple -->
+    <ellipse cx="50" cy="85" rx="18" ry="4" fill="#000000"/>
+  </g>
+  <!-- UI Typography -->
+  <text x="130" y="58" font-family="'Geist', 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="900" fill="#000000" letter-spacing="2">UNIVERSITAS</text>
+  <text x="130" y="88" font-family="'Geist', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="800" fill="#C99700" letter-spacing="3">INDONESIA</text>
+</svg>

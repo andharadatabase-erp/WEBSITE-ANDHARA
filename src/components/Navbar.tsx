@@ -11,6 +11,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Beranda', href: '#beranda' },
+    { name: 'Klien Kami', href: '#klien' },
     { name: 'Fasilitas Mesin', href: '#fasilitas' },
     { name: 'Katalog Produk', href: '#katalog' },
     { name: 'Panduan Bahan', href: '#panduan-bahan' },
