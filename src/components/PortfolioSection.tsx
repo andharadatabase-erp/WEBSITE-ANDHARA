@@ -78,6 +78,7 @@ export default function PortfolioSection() {
                 src={item.img}
                 alt={item.title}
                 fill
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex flex-col justify-end p-2.5 sm:p-3">

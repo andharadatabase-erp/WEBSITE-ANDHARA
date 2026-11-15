@@ -208,7 +208,7 @@ export default function FacilitySection() {
                       loop
                       muted={isMuted}
                       playsInline
-                      preload="metadata"
+                      preload="none"
                       onPlay={() => setIsPlaying(true)}
                       onPause={() => setIsPlaying(false)}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
@@ -385,15 +385,13 @@ export default function FacilitySection() {
                     }`}
                   >
                     <div>
-                      {/* Thumbnail Video Preview */}
+                      {/* Thumbnail Image Preview */}
                       <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-slate-900 mb-3">
-                        <video
-                          src={`${clip.videoUrl}#t=1.2`}
-                          poster={clip.poster}
-                          preload="metadata"
-                          muted
-                          playsInline
-                          loop
+                        <Image
+                          src={clip.poster}
+                          alt={clip.title}
+                          fill
+                          sizes="(max-width: 768px) 50vw, 25vw"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"
                         />
 
@@ -477,6 +475,7 @@ export default function FacilitySection() {
                       src={facility.image}
                       alt={facility.title}
                       fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
 

@@ -769,7 +769,7 @@ export const CLIENTS: ClientItem[] = [
     name: 'Universitas Brawijaya (UB)',
     category: 'kampus',
     categoryLabel: 'Universitas Negeri',
-    logo: '/images/clients/logo-ub.svg',
+    logo: '/images/clients/logo-ub.png',
     description: 'Jas Almamater Biru Donker & Rompi Eksekutif',
   },
   {

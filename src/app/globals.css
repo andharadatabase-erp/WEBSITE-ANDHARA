@@ -124,6 +124,7 @@
 .animate-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marqueeScroll 70s linear infinite;
 }
 
@@ -143,6 +144,7 @@
 .animate-marquee-reverse {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marqueeScrollReverse 75s linear infinite;
 }
 
