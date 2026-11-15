@@ -51,6 +51,9 @@ export default function Footer() {
                 <a href="#beranda" className="text-blue-100 hover:text-white transition">Beranda</a>
               </li>
               <li>
+                <a href="#klien" className="text-blue-100 hover:text-white transition">Klien &amp; Mitra Kami (71 Mitra)</a>
+              </li>
+              <li>
                 <a href="#fasilitas" className="text-blue-100 hover:text-white transition">Fasilitas Mesin Pabrik</a>
               </li>
               <li>

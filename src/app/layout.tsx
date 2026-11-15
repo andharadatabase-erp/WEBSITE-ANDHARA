@@ -19,6 +19,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.andharagroup.com"),
   title: "CV ANDHARA KONVEKSI | Pabrik Konveksi & Garment Tangan Pertama Cirebon",
   description:
     "Produsen dan konveksi seragam terpercaya di Cirebon. Spesialis Kemeja PDH/PDL, Jas Almamater, Toga Wisuda, Jaket Varsity, Jersey Sublime Printing, dan Kaos Sablon dengan fasilitas mesin in-house lengkap.",
@@ -35,6 +36,29 @@ export const metadata: Metadata = {
     "Pabrik Seragam Jawa Barat",
   ],
   authors: [{ name: "CV ANDHARA KONVEKSI" }],
+  openGraph: {
+    title: "CV ANDHARA KONVEKSI | Pabrik Konveksi & Garment Tangan Pertama Cirebon",
+    description:
+      "Produsen & konveksi seragam terpercaya di Cirebon. Spesialis Kemeja PDH/PDL, Jas Almamater, Toga Wisuda, Jaket Varsity, Jersey Sublime Printing, dan Kaos Sablon dengan fasilitas mesin in-house lengkap.",
+    url: "https://www.andharagroup.com",
+    siteName: "CV ANDHARA KONVEKSI",
+    images: [
+      {
+        url: "/images/andhara-logo.png",
+        width: 800,
+        height: 800,
+        alt: "Logo CV ANDHARA KONVEKSI Cirebon",
+      },
+    ],
+    locale: "id_ID",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CV ANDHARA KONVEKSI | Pabrik Konveksi & Garment Tangan Pertama Cirebon",
+    description: "Produsen seragam terpercaya di Cirebon dengan fasilitas mesin bordir & sablon in-house lengkap.",
+    images: ["/images/andhara-logo.png"],
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
