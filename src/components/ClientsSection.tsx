@@ -1,14 +1,31 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { CLIENTS, COMPANY_INFO } from '@/data/andharaData';
 import ScrollReveal from '@/components/ScrollReveal';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
-import { Building2, GraduationCap, Briefcase, Sparkles, ArrowRight, ShieldCheck, Layers } from 'lucide-react';
+import {
+  Building2,
+  GraduationCap,
+  Briefcase,
+  School,
+  Sparkles,
+  ArrowRight,
+  ShieldCheck,
+  Layers,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play
+} from 'lucide-react';
 
 export default function ClientsSection() {
   const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isAutoPlay, setIsAutoPlay] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   const categories = [
     { id: 'all', label: 'Semua Klien', count: CLIENTS.length, icon: Layers },
@@ -20,7 +37,7 @@ export default function ClientsSection() {
     },
     {
       id: 'perusahaan',
-      label: 'Perusahaan & Korporasi',
+      label: 'Perusahaan & Swasta',
       count: CLIENTS.filter((c) => c.category === 'perusahaan').length,
       icon: Briefcase,
     },
@@ -30,6 +47,12 @@ export default function ClientsSection() {
       count: CLIENTS.filter((c) => c.category === 'kampus').length,
       icon: GraduationCap,
     },
+    {
+      id: 'sekolah',
+      label: 'Sekolah Unggulan',
+      count: CLIENTS.filter((c) => c.category === 'sekolah').length,
+      icon: School,
+    },
   ];
 
   const filteredClients =
@@ -37,8 +60,46 @@ export default function ClientsSection() {
       ? CLIENTS
       : CLIENTS.filter((c) => c.category === activeCategory);
 
+  // 8 cards per slide page (2 rows x 4 columns on desktop)
+  const itemsPerPage = 8;
+  const totalSlides = Math.ceil(filteredClients.length / itemsPerPage);
+
+  // Reset to first slide when category changes
+  const handleCategoryChange = (catId: string) => {
+    setActiveCategory(catId);
+    setCurrentSlide(0);
+  };
+
+  const handlePrevSlide = () => {
+    setCurrentSlide((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setCurrentSlide((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
+  };
+
+  // Auto-play timer for slides
+  useEffect(() => {
+    if (isAutoPlay && !isHovered && totalSlides > 1) {
+      timerRef.current = setInterval(() => {
+        setCurrentSlide((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
+      }, 4500);
+    }
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [isAutoPlay, isHovered, totalSlides, currentSlide]);
+
+  // Current page items
+  const startIdx = currentSlide * itemsPerPage;
+  const visibleClients = filteredClients.slice(startIdx, startIdx + itemsPerPage);
+
+  // Marquee subsets
+  const marqueeSet1 = CLIENTS.filter(c => c.category === 'instansi' || c.category === 'perusahaan');
+  const marqueeSet2 = CLIENTS.filter(c => c.category === 'kampus' || c.category === 'sekolah');
+
   const waUrl = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(
-    'Halo CV Andhara Konveksi, kami dari instansi/perusahaan/kampus ingin mengajukan penawaran dan kerjasama pengadaan seragam...'
+    'Halo CV Andhara Konveksi, kami dari instansi/perusahaan/sekolah/kampus ingin mengajukan penawaran dan kerjasama pengadaan seragam...'
   )}`;
 
   return (
@@ -49,71 +110,81 @@ export default function ClientsSection() {
         <ScrollReveal animation="fade-up" className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/70 border border-blue-200 text-blue-800 text-xs sm:text-sm font-semibold shadow-xs">
             <Sparkles className="w-4 h-4 text-blue-700 animate-pulse" />
-            <span>Klien &amp; Mitra Terpercaya</span>
+            <span>Klien &amp; Mitra Terpercaya ({CLIENTS.length}+ Portofolio)</span>
           </div>
 
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-            Dipercaya <span className="text-blue-700">180+ Instansi BUMN</span>, Perusahaan &amp; Kampus Ternama.
+            Dipercaya <span className="text-blue-700">180+ Instansi BUMN</span>, Korporasi, Kampus &amp; Sekolah Nasional.
           </h2>
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            Portofolio resmi produksi massal seragam dinas, jas almamater, wearpack safety, kemeja PDH, dan jersey sublime printing untuk berbagai organisasi skala nasional.
+            Portofolio resmi produksi massal seragam dinas, jas almamater, wearpack safety, kemeja PDH, seragam sekolah, dan jersey printing dengan legalitas CV resmi dan garansi tepat waktu.
           </p>
         </ScrollReveal>
 
-        {/* Infinite Auto-Scrolling Marquee Ticker */}
-        <div className="mt-8 sm:mt-10 overflow-hidden relative rounded-2xl bg-white border border-slate-200/80 p-3 sm:p-4 shadow-sm">
-          {/* Gradient Edge Masks */}
-          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-20 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-20 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+        {/* Dual Infinite Running Marquee Lanes (Continuous Motion) */}
+        <div className="mt-8 sm:mt-10 space-y-3">
+          
+          {/* Lane 1: Scrolling Left (BUMN & Perusahaan) */}
+          <div className="overflow-hidden relative rounded-2xl bg-white border border-slate-200/80 p-2.5 sm:p-3 shadow-xs">
+            <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-20 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-20 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
-          <div className="animate-marquee items-center gap-6 sm:gap-10">
-            {/* First Set of 20 Logos */}
-            {CLIENTS.map((client) => (
-              <div
-                key={`ticker-1-${client.id}`}
-                className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50/80 border border-slate-100 hover:border-blue-300 hover:bg-blue-50/40 transition shrink-0 group cursor-default"
-              >
-                <div className="relative w-16 h-8 sm:w-20 sm:h-9">
-                  <Image
-                    src={client.logo}
-                    alt={client.name}
-                    fill
-                    sizes="80px"
-                    className="object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300"
-                  />
+            <div className="animate-marquee items-center gap-4 sm:gap-6">
+              {[...marqueeSet1, ...marqueeSet1].map((client, idx) => (
+                <div
+                  key={`lane1-${client.id}-${idx}`}
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-blue-300 hover:bg-blue-50/50 transition shrink-0 group cursor-default"
+                >
+                  <div className="relative w-12 h-6 sm:w-16 sm:h-7 shrink-0">
+                    <Image
+                      src={client.logo}
+                      alt={client.name}
+                      fill
+                      sizes="64px"
+                      className="object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-200"
+                    />
+                  </div>
+                  <span className="text-xs font-bold text-slate-700 group-hover:text-blue-700 transition-colors whitespace-nowrap">
+                    {client.name.split(' (')[0]}
+                  </span>
                 </div>
-                <span className="text-xs font-bold text-slate-700 group-hover:text-blue-700 transition-colors whitespace-nowrap">
-                  {client.name.split(' (')[0]}
-                </span>
-              </div>
-            ))}
-
-            {/* Duplicate Set for Seamless Continuous Loop */}
-            {CLIENTS.map((client) => (
-              <div
-                key={`ticker-2-${client.id}`}
-                className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50/80 border border-slate-100 hover:border-blue-300 hover:bg-blue-50/40 transition shrink-0 group cursor-default"
-              >
-                <div className="relative w-16 h-8 sm:w-20 sm:h-9">
-                  <Image
-                    src={client.logo}
-                    alt={client.name}
-                    fill
-                    sizes="80px"
-                    className="object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300"
-                  />
-                </div>
-                <span className="text-xs font-bold text-slate-700 group-hover:text-blue-700 transition-colors whitespace-nowrap">
-                  {client.name.split(' (')[0]}
-                </span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
+
+          {/* Lane 2: Scrolling Right (Kampus & Sekolah) */}
+          <div className="overflow-hidden relative rounded-2xl bg-white border border-slate-200/80 p-2.5 sm:p-3 shadow-xs">
+            <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-20 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-20 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+
+            <div className="animate-marquee-reverse items-center gap-4 sm:gap-6">
+              {[...marqueeSet2, ...marqueeSet2].map((client, idx) => (
+                <div
+                  key={`lane2-${client.id}-${idx}`}
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-blue-300 hover:bg-blue-50/50 transition shrink-0 group cursor-default"
+                >
+                  <div className="relative w-12 h-6 sm:w-16 sm:h-7 shrink-0">
+                    <Image
+                      src={client.logo}
+                      alt={client.name}
+                      fill
+                      sizes="64px"
+                      className="object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-200"
+                    />
+                  </div>
+                  <span className="text-xs font-bold text-slate-700 group-hover:text-blue-700 transition-colors whitespace-nowrap">
+                    {client.name.split(' (')[0]}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
 
-        {/* Animated Category Filter Menu ("Menu Klien Kami") */}
-        <div className="mt-8 flex items-center justify-center">
+        {/* Category Filter Menu ("Menu Klien Kami") */}
+        <div className="mt-8 sm:mt-10 flex items-center justify-center">
           <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
@@ -121,10 +192,10 @@ export default function ClientsSection() {
               return (
                 <button
                   key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                  onClick={() => handleCategoryChange(cat.id)}
+                  className={`inline-flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? 'bg-blue-700 text-white shadow-md shadow-blue-700/25 ring-2 ring-blue-700/20 scale-[1.02] animate-tab-active'
+                      ? 'bg-blue-700 text-white shadow-md shadow-blue-700/25 ring-2 ring-blue-700/20 scale-[1.02]'
                       : 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 active:scale-95'
                   }`}
                 >
@@ -145,39 +216,118 @@ export default function ClientsSection() {
           </div>
         </div>
 
-        {/* 20 Client Logos Grid with Staggered Entrance Animation */}
-        <div className="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
-          {filteredClients.map((client, index) => (
-            <div
-              key={`${activeCategory}-${client.id}`}
-              style={{ animationDelay: `${index * 35}ms` }}
-              className="animate-client-card opacity-0 bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col items-center justify-between text-center hover:border-blue-400 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1.5 transition-all duration-300 ease-out group"
-            >
-              {/* Logo Area */}
-              <div className="relative w-full h-16 sm:h-20 flex items-center justify-center p-2 rounded-xl bg-slate-50/70 border border-slate-100 group-hover:bg-gradient-to-br group-hover:from-blue-50/70 group-hover:to-white group-hover:border-blue-200/70 transition-all duration-300">
-                <Image
-                  src={client.logo}
-                  alt={client.name}
-                  fill
-                  sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 200px"
-                  className="object-contain p-1 group-hover:scale-110 transition-transform duration-300 ease-out"
-                />
-              </div>
-
-              {/* Text Info */}
-              <div className="mt-3 w-full">
-                <span className="text-[9px] sm:text-[10px] font-bold text-blue-700 bg-blue-50/90 px-2 py-0.5 rounded-full inline-block border border-blue-200/70 mb-1 group-hover:bg-blue-100/70 transition-colors">
-                  {client.categoryLabel}
-                </span>
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 line-clamp-1 group-hover:text-blue-700 transition-colors">
-                  {client.name}
-                </h3>
-                <p className="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1 mt-0.5 font-normal">
-                  {client.description}
-                </p>
-              </div>
+        {/* Interactive Client Slide Carousel Section */}
+        <div
+          className="mt-6 sm:mt-8 bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm relative transition-all"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+          {/* Slider Header: Info & Slide Navigation Controls */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div className="flex items-center gap-2.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+              <h3 className="text-sm sm:text-base font-black text-slate-900">
+                Slide Tampilan Mitra ({filteredClients.length} Klien)
+              </h3>
+              <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                Halaman {currentSlide + 1} dari {totalSlides}
+              </span>
             </div>
-          ))}
+
+            {/* Slide Controls: Prev / Next / Auto-play Toggle */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIsAutoPlay(!isAutoPlay)}
+                title={isAutoPlay ? 'Jeda Slide Otomatis' : 'Jalankan Slide Otomatis'}
+                className="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 border border-slate-200 transition cursor-pointer text-xs flex items-center gap-1.5"
+              >
+                {isAutoPlay ? (
+                  <>
+                    <Pause className="w-3.5 h-3.5 text-blue-600" />
+                    <span className="hidden xs:inline">Auto</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3.5 h-3.5 text-slate-600" />
+                    <span className="hidden xs:inline">Play</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handlePrevSlide}
+                aria-label="Slide Sebelumnya"
+                className="p-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition active:scale-95 cursor-pointer shadow-xs"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={handleNextSlide}
+                aria-label="Slide Selanjutnya"
+                className="p-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition active:scale-95 cursor-pointer shadow-xs"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Slide Grid (8 Cards per Slide Page: 2x4 on Desktop, 2x3 on Tablet, 2x2 on Mobile) */}
+          <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 transition-all duration-300">
+            {visibleClients.map((client, index) => (
+              <div
+                key={`${activeCategory}-${currentSlide}-${client.id}`}
+                style={{ animationDelay: `${index * 40}ms` }}
+                className="animate-in fade-in zoom-in-95 duration-200 bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col items-center justify-between text-center hover:border-blue-400 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-1 transition-all duration-200 group"
+              >
+                {/* Logo Area */}
+                <div className="relative w-full h-16 sm:h-20 flex items-center justify-center p-2 rounded-xl bg-slate-50/70 border border-slate-100 group-hover:bg-gradient-to-br group-hover:from-blue-50/70 group-hover:to-white group-hover:border-blue-200/70 transition-all duration-200">
+                  <Image
+                    src={client.logo}
+                    alt={client.name}
+                    fill
+                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 220px"
+                    className="object-contain p-1 group-hover:scale-110 transition-transform duration-200 ease-out"
+                  />
+                </div>
+
+                {/* Text Info */}
+                <div className="mt-3 w-full">
+                  <span className="text-[9px] sm:text-[10px] font-bold text-blue-700 bg-blue-50/90 px-2 py-0.5 rounded-full inline-block border border-blue-200/70 mb-1 group-hover:bg-blue-100/70 transition-colors">
+                    {client.categoryLabel}
+                  </span>
+                  <h4 className="text-xs sm:text-sm font-bold text-slate-900 line-clamp-1 group-hover:text-blue-700 transition-colors">
+                    {client.name}
+                  </h4>
+                  <p className="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1 mt-0.5 font-normal">
+                    {client.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Slide Dots / Pagination Indicator */}
+          {totalSlides > 1 && (
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5 sm:gap-2">
+              {Array.from({ length: totalSlides }).map((_, idx) => (
+                <button
+                  key={`dot-${idx}`}
+                  type="button"
+                  onClick={() => setCurrentSlide(idx)}
+                  aria-label={`Ke slide ${idx + 1}`}
+                  className={`h-2.5 rounded-full transition-all duration-200 cursor-pointer ${
+                    currentSlide === idx
+                      ? 'w-7 sm:w-8 bg-blue-700 shadow-xs'
+                      : 'w-2.5 bg-slate-200 hover:bg-slate-300'
+                  }`}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Legal & Tender Assurance Card */}
@@ -188,7 +338,7 @@ export default function ClientsSection() {
             </div>
             <div>
               <h4 className="text-xs sm:text-sm font-bold text-slate-900">
-                Punya Kebutuhan Pengadaan Seragam Instansi / BEM Kampus?
+                Punya Kebutuhan Pengadaan Seragam Instansi, Perusahaan, Kampus atau Sekolah?
               </h4>
               <p className="text-[11px] sm:text-xs text-slate-600">
                 CV Andhara Konveksi siap menerbitkan Surat Penawaran Resmi, Invoice, MoU Kerjasama, hingga Faktur Pajak CV resmi.
