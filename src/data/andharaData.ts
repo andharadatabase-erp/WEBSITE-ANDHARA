@@ -496,12 +496,12 @@ export const CLIENTS: ClientItem[] = [
     description: 'Jas Dokter Muda & Seragam FK UNJANI',
   },
   {
-    id: 'unpam',
-    name: 'Universitas Pamulang (UNPAM)',
+    id: 'uin',
+    name: 'Universitas Islam Negeri (UIN)',
     category: 'kampus',
-    categoryLabel: 'Perguruan Tinggi',
-    logo: '/images/clients/logo-unpam.png',
-    description: 'Jas Almamater Ribuan Mahasiswa UNPAM',
+    categoryLabel: 'Perguruan Tinggi Islam',
+    logo: '/images/clients/logo-uin.png',
+    description: 'Jas Almamater Kampus & Kemeja BEM Ormawa',
   },
   {
     id: 'ulbi',
