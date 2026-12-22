@@ -1,100 +1,110 @@
 import { FABRICS } from '@/data/andharaData';
-import ScrollReveal from '@/components/ScrollReveal';
-import { BookOpen, Wind, Shield } from 'lucide-react';
+import { BookOpen, Wind, Shield, SwatchBook } from 'lucide-react';
 
 export default function FabricGuide() {
   return (
-    <section id="panduan-bahan" className="py-20 bg-white text-slate-900 relative border-b border-slate-200 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <ScrollReveal animation="fade-up" className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold uppercase tracking-wider">
-            <BookOpen className="w-3.5 h-3.5 text-blue-700" />
-            <span>Edukasi Konsumen</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900">
-            Panduan Karakteristik Bahan Kain
-          </h2>
-          <p className="text-slate-600 text-base sm:text-lg">
-            Bingung memilih bahan yang cocok untuk seragam Anda? Berikut perbandingan kain populer yang paling sering dipesan di CV Andhara Konveksi.
+    <section id="panduan-bahan" className="cd-section">
+      <div className="cd-wrap">
+        {/* Heading Block */}
+        <div className="cd-hb">
+          <p className="cd-pill">
+            <span className="cd-dot">
+              <BookOpen className="w-3 h-3 stroke-[2.2]" />
+            </span>
+            <span>Edukasi Bahan</span>
           </p>
-        </ScrollReveal>
+
+          <h2 className="cd-h">
+            Panduan Karakteristik <em>Bahan Kain</em>
+          </h2>
+
+          <p className="cd-intro">
+            Bingung memilih kain yang paling tepat untuk seragam Anda? Bandingkan
+            daya tahan dan kesejukan bahan yang paling sering dipesan di CV Andhara
+            Konveksi.
+          </p>
+        </div>
 
         {/* Fabric Cards Grid */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {FABRICS.map((fabric, idx) => (
-            <ScrollReveal
-              key={idx}
-              animation="fade-up"
-              delay={(idx % 3) * 120}
-              className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 flex flex-col justify-between transition hover:shadow-md group"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-blue-700 px-2.5 py-1 rounded-md bg-blue-50 border border-blue-200">
-                    {fabric.category}
-                  </span>
+            <article key={idx} className="cd-tray cd-interactive flex flex-col">
+              <div className="cd-face !p-6 flex flex-col justify-between flex-1">
+                <div>
+                  <span className="cd-tag cd-tag-tint">{fabric.category}</span>
+
+                  <h3 className="cd-title mt-3">{fabric.name}</h3>
+
+                  <p className="text-[14px] text-[#5A6475] mt-2 leading-relaxed">
+                    {fabric.characteristics}
+                  </p>
+
+                  <div className="mt-4 p-3.5 rounded-[14px] bg-[#EEF2F8] text-[13px] text-[#5A6475]">
+                    <span className="font-semibold text-[#0B1220] block mb-0.5">
+                      Paling cocok untuk
+                    </span>
+                    {fabric.bestFor}
+                  </div>
                 </div>
 
-                <h3 className="text-xl font-bold text-slate-900 mt-3 group-hover:text-blue-700 transition-colors">
-                  {fabric.name}
-                </h3>
+                {/* 6px Cobalt Rating Bars (DESIGN.md) */}
+                <div className="mt-6 pt-4 border-t border-[#0B1220]/8 space-y-3.5">
+                  <div>
+                    <div className="flex justify-between items-center text-[12.5px] mb-1.5">
+                      <span className="inline-flex items-center gap-1.5 text-[#5A6475] font-medium">
+                        <Shield className="w-3.5 h-3.5 text-[#1257E3]" />
+                        Daya Tahan
+                      </span>
+                      <span className="font-semibold text-[#0B1220] tabular-nums">
+                        {fabric.durability} / 5
+                      </span>
+                    </div>
+                    <div className="w-full h-[6px] rounded-full bg-[#EEF2F8] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#1257E3]"
+                        style={{ width: `${(fabric.durability / 5) * 100}%` }}
+                      />
+                    </div>
+                  </div>
 
-                <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                  {fabric.characteristics}
-                </p>
-
-                <div className="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                  <strong className="text-slate-900 block mb-0.5">Paling Cocok Untuk:</strong>
-                  {fabric.bestFor}
+                  <div>
+                    <div className="flex justify-between items-center text-[12.5px] mb-1.5">
+                      <span className="inline-flex items-center gap-1.5 text-[#5A6475] font-medium">
+                        <Wind className="w-3.5 h-3.5 text-[#1257E3]" />
+                        Kesejukan
+                      </span>
+                      <span className="font-semibold text-[#0B1220] tabular-nums">
+                        {fabric.breathability} / 5
+                      </span>
+                    </div>
+                    <div className="w-full h-[6px] rounded-full bg-[#EEF2F8] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#1257E3]"
+                        style={{ width: `${(fabric.breathability / 5) * 100}%` }}
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              {/* Rating Bars */}
-              <div className="mt-6 pt-4 border-t border-slate-100 space-y-2.5">
-                <div>
-                  <div className="flex justify-between text-[11px] text-slate-600 mb-1">
-                    <span className="flex items-center gap-1 font-medium">
-                      <Shield className="w-3 h-3 text-blue-700" /> Daya Tahan (Durability)
-                    </span>
-                    <span className="text-blue-700 font-bold">{fabric.durability} / 5</span>
-                  </div>
-                  <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                    <div
-                      className="bg-blue-700 h-full rounded-full transition-all duration-500"
-                      style={{ width: `${(fabric.durability / 5) * 100}%` }}
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between text-[11px] text-slate-600 mb-1">
-                    <span className="flex items-center gap-1 font-medium">
-                      <Wind className="w-3 h-3 text-blue-700" /> Kesejukan (Breathability)
-                    </span>
-                    <span className="text-blue-700 font-bold">{fabric.breathability} / 5</span>
-                  </div>
-                  <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                    <div
-                      className="bg-blue-600 h-full rounded-full transition-all duration-500"
-                      style={{ width: `${(fabric.breathability / 5) * 100}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-
-            </ScrollReveal>
+            </article>
           ))}
         </div>
 
-        {/* Tip Box */}
-        <ScrollReveal animation="fade-up" delay={200} className="mt-12 p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center max-w-2xl mx-auto">
-          <p className="text-xs sm:text-sm text-slate-700">
-            💡 <strong>Butuh sampel kain fisik?</strong> Anda bisa berkunjung langsung ke workshop CV Andhara Konveksi di Cirebon atau meminta kami mengirimkan sample swatch bahan ke alamat Anda sebelum order!
-          </p>
-        </ScrollReveal>
-
+        {/* Physical Swatch Callout */}
+        <div className="mt-8 max-w-2xl mx-auto">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#EEF2F8] flex items-start sm:items-center gap-3.5 text-[13.5px] text-[#0B1220]">
+            <span className="w-9 h-9 rounded-full bg-white text-[#1257E3] grid place-items-center shrink-0 shadow-[0_0_0_1px_rgba(11,18,32,0.08)]">
+              <SwatchBook className="w-4 h-4" />
+            </span>
+            <p className="text-[#5A6475]">
+              <strong className="font-semibold text-[#0B1220]">
+                Butuh sampel kain fisik?
+              </strong>{' '}
+              Anda bisa berkunjung langsung ke workshop CV Andhara Konveksi di Cirebon
+              atau meminta kami mengirimkan katalog swatch bahan sebelum produksi.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );
