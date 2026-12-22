@@ -94,27 +94,29 @@ export default function PriceEstimator() {
     PRODUCT_OPTIONS.find((p) => p.id === selectedProductId) || PRODUCT_OPTIONS[0];
 
   const updateQuantity = (val: number) => {
-    const safeVal = Math.max(currentProduct.minQty, val);
+    const safeVal = Math.min(1000, Math.max(0, val));
     setQuantity(safeVal);
     setQuantityInput(String(safeVal));
   };
 
   const handleManualInputChange = (raw: string) => {
     const digitsOnly = raw.replace(/\D/g, '');
-    setQuantityInput(digitsOnly);
-    const parsed = Number(digitsOnly);
-    if (digitsOnly !== '' && parsed > 0) {
-      setQuantity(parsed);
+    if (digitsOnly === '') {
+      setQuantityInput('');
+      setQuantity(0);
+      return;
     }
+    const parsed = Math.min(1000, Number(digitsOnly));
+    setQuantity(parsed);
+    setQuantityInput(String(parsed));
   };
 
   const handleManualInputBlur = () => {
     const parsed = Number(quantityInput);
-    if (!parsed || parsed < currentProduct.minQty) {
-      updateQuantity(currentProduct.minQty);
+    if (quantityInput === '' || Number.isNaN(parsed) || parsed < 0) {
+      updateQuantity(0);
     } else {
-      setQuantity(parsed);
-      setQuantityInput(String(parsed));
+      updateQuantity(parsed);
     }
   };
 
@@ -196,10 +198,6 @@ Mohon informasi jadwal antrean produksi & konsultasi desain mockupnya. Terima ka
                           onClick={() => {
                             setSelectedProductId(prod.id);
                             setSelectedFabricIndex(0);
-                            if (quantity < prod.minQty) {
-                              setQuantity(prod.minQty);
-                              setQuantityInput(String(prod.minQty));
-                            }
                           }}
                           className={`p-3 rounded-[14px] text-left text-[13px] font-medium transition-all cursor-pointer ${
                             isSelected
@@ -250,7 +248,7 @@ Mohon informasi jadwal antrean produksi & konsultasi desain mockupnya. Terima ka
                         3. Kuantitas pemesanan
                       </label>
                       <span className="text-[11.5px] text-[#5A6475]">
-                        Minimal {currentProduct.minQty} pcs (ketik manual atau geser slider)
+                        Minimal 0 – maksimal 1.000 pcs (ketik manual atau geser slider)
                       </span>
                     </div>
 
@@ -275,10 +273,10 @@ Mohon informasi jadwal antrean produksi & konsultasi desain mockupnya. Terima ka
                     id="qty-range"
                     type="range"
                     aria-label="Slider kuantitas pemesanan"
-                    min={currentProduct.minQty}
+                    min={0}
                     max={1000}
-                    step={5}
-                    value={Math.min(1000, Math.max(currentProduct.minQty, quantity))}
+                    step={1}
+                    value={quantity}
                     onChange={(e) => updateQuantity(Number(e.target.value))}
                     className="w-full accent-[#1257E3] cursor-pointer h-2 bg-[#EEF2F8] rounded-full"
                   />
