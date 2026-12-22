@@ -1,7 +1,6 @@
 import { ORDER_STEPS, COMPANY_INFO } from '@/data/andharaData';
-import ScrollReveal from '@/components/ScrollReveal';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
-import { ArrowRight, Truck, Clock } from 'lucide-react';
+import { ArrowRight, Truck, GitBranch } from 'lucide-react';
 
 export default function WorkflowSection() {
   const waUrl = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(
@@ -9,71 +8,72 @@ export default function WorkflowSection() {
   )}`;
 
   return (
-    <section id="alur-order" className="py-20 bg-white text-slate-900 relative border-b border-slate-200 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Title */}
-        <ScrollReveal animation="fade-up" className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold uppercase tracking-wider">
-            <Clock className="w-3.5 h-3.5 text-blue-700" />
-            <span>Transparan & Terjadwal</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900">
-            Alur Pemesanan Mudah & Cepat
-          </h2>
-          <p className="text-slate-600 text-base sm:text-lg">
-            Proses pemesanan seragam di CV Andhara Konveksi dirancang simpel, aman, dan bergaransi dari awal konsultasi hingga seragam sampai di tempat Anda.
+    <section id="alur-order" className="cd-section">
+      <div className="cd-wrap">
+        {/* Heading Block */}
+        <div className="cd-hb">
+          <p className="cd-pill">
+            <span className="cd-dot">
+              <GitBranch className="w-3 h-3 stroke-[2.2]" />
+            </span>
+            <span>Alur Pemesanan</span>
           </p>
-        </ScrollReveal>
 
-        {/* Stepper Cards */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {ORDER_STEPS.map((step, idx) => (
-            <ScrollReveal
-              key={idx}
-              animation="fade-up"
-              delay={idx * 150}
-              className="relative rounded-2xl bg-white border border-slate-200 p-6 flex flex-col justify-between hover:border-blue-400 transition hover:shadow-md group"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-3xl font-black text-blue-700">
-                    {step.step}
-                  </span>
-                  <div className="w-7 h-7 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center font-bold text-xs border border-blue-200">
-                    ✓
+          <h2 className="cd-h">
+            Proses Order <em>Terjadwal</em> &amp; Bergaransi
+          </h2>
+
+          <p className="cd-intro">
+            Empat langkah sederhana dan transparan dari konsultasi desain mockup
+            hingga paket seragam sampai aman di alamat Anda.
+          </p>
+        </div>
+
+        {/* 4 Steps Grid on Subtle Blueprint Patch */}
+        <div className="relative py-2">
+          <div
+            aria-hidden="true"
+            className="cd-grid-patch pointer-events-none absolute -inset-x-6 -inset-y-6 -z-10 [mask-image:radial-gradient(closest-side,#000_35%,transparent)]"
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {ORDER_STEPS.map((step, idx) => (
+              <div key={idx} className="cd-tray cd-interactive flex flex-col">
+                <div className="cd-face !p-6 flex flex-col justify-between flex-1">
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <span className="w-10 h-10 rounded-full bg-[#DCEBFD] text-[#1257E3] font-[var(--ff-text)] font-semibold text-[15px] grid place-items-center tabular-nums">
+                        {step.step}
+                      </span>
+                      <span className="cd-tag">Tahap {idx + 1}</span>
+                    </div>
+
+                    <h3 className="cd-title-sm">{step.title}</h3>
+
+                    <p className="text-[14px] text-[#5A6475] mt-2.5 leading-relaxed">
+                      {step.description}
+                    </p>
                   </div>
                 </div>
-
-                <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
-                  {step.title}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
-                  {step.description}
-                </p>
               </div>
-
-              {idx < ORDER_STEPS.length - 1 && (
-                <div className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-10 text-slate-400">
-                  <ArrowRight className="w-5 h-5" />
-                </div>
-              )}
-            </ScrollReveal>
-          ))}
+            ))}
+          </div>
         </div>
 
         {/* Expeditions Trust Banner */}
-        <ScrollReveal animation="fade-up" delay={200}>
-          <div className="mt-14 p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-4 text-center sm:text-left">
-              <div className="p-3 rounded-xl bg-blue-100 text-blue-700 shrink-0">
-                <Truck className="w-6 h-6" />
-              </div>
+        <div className="mt-8 cd-tray">
+          <div className="cd-face !p-5 sm:!p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div className="flex items-start sm:items-center gap-4">
+              <span className="w-11 h-11 rounded-[12px] bg-[#DCEBFD] text-[#1257E3] grid place-items-center shrink-0">
+                <Truck className="w-5 h-5" />
+              </span>
               <div>
-                <h4 className="text-base font-bold text-slate-900">Kerjasama Pengiriman Kargo Nasional</h4>
-                <p className="text-xs text-slate-600 mt-0.5">
-                  Indah Logistik, J&T Cargo, KALOG Kereta Api, Baraka Sarana Tama, Dakota Cargo, JNE Trucking (JTR).
+                <h4 className="text-[15.5px] font-semibold text-[#0B1220]">
+                  Kerjasama Pengiriman Kargo Nasional
+                </h4>
+                <p className="text-[13.5px] text-[#5A6475] mt-0.5">
+                  Indah Logistik, J&amp;T Cargo, KALOG Kereta Api, Baraka Sarana Tama,
+                  Dakota Cargo, dan JNE Trucking (JTR) ke seluruh Indonesia.
                 </p>
               </div>
             </div>
@@ -82,14 +82,18 @@ export default function WorkflowSection() {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm shadow-sm shrink-0 transition"
+              className="cd-btn cd-btn-primary w-full md:w-auto shrink-0"
             >
-              <WhatsAppIcon className="w-4 h-4 shrink-0" />
-              <span>Mulai Konsultasi Sekarang</span>
+              <span className="inline-flex items-center gap-2">
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                <span>Mulai Konsultasi</span>
+              </span>
+              <span className="cd-disc">
+                <ArrowRight className="w-4 h-4" />
+              </span>
             </a>
           </div>
-        </ScrollReveal>
-
+        </div>
       </div>
     </section>
   );

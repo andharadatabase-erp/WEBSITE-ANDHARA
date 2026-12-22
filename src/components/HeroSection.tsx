@@ -5,22 +5,23 @@ import Image from 'next/image';
 import { COMPANY_INFO } from '@/data/andharaData';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import {
-  CheckCircle2,
+  Check,
   ArrowRight,
-  Sparkles,
   Factory,
   Volume2,
   VolumeX,
   Play,
   Pause,
+  ShieldCheck,
+  Cpu,
 } from 'lucide-react';
 
-/* Robust Slow-Mo Animated Counter (Zero Hydration Mismatch) */
+/* Smooth Animated Counter (Zero Hydration Mismatch) */
 function AnimatedCounter({
   target,
   decimals = 0,
   suffix = '',
-  duration = 2800,
+  duration = 2200,
 }: {
   target: number;
   decimals?: number;
@@ -32,9 +33,6 @@ function AnimatedCounter({
   const containerRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    // Start animation only on client mount
-    setCount(0);
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !hasStarted) {
@@ -43,36 +41,26 @@ function AnimatedCounter({
       },
       { threshold: 0.1 }
     );
-
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
-    }
-
+    if (containerRef.current) observer.observe(containerRef.current);
     return () => observer.disconnect();
   }, [hasStarted]);
 
   useEffect(() => {
     if (!hasStarted) return;
-
     let startTime: number | null = null;
     let frameId: number;
-
     const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / duration, 1);
-      const eased = easeOutCubic(progress);
-
-      setCount(eased * target);
-
+      setCount(easeOutCubic(progress) * target);
       if (progress < 1) {
         frameId = requestAnimationFrame(animate);
       } else {
         setCount(target);
       }
     };
-
     frameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frameId);
   }, [hasStarted, target, duration]);
@@ -83,16 +71,142 @@ function AnimatedCounter({
       : Math.floor(count).toLocaleString('id-ID');
 
   return (
-    <span
-      ref={containerRef}
-      className="tabular-nums font-mono font-black"
-      suppressHydrationWarning
-    >
+    <span ref={containerRef} className="tabular-nums" suppressHydrationWarning>
       {formatted}
       {suffix}
     </span>
   );
 }
+
+/* Subtle Pointer-Reactive Square Grid Canvas from DESIGN.md */
+function SkyGridCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = 0;
+    let height = 0;
+    let pointer = { x: -9999, y: -9999, active: false };
+    let rafId = 0;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      const step = 48;
+      const cols = Math.ceil(width / step) + 1;
+      const rows = Math.ceil(height / step) + 1;
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
+      ctx.lineWidth = 1;
+
+      for (let i = 0; i <= cols; i++) {
+        const x = i * step;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+
+      for (let j = 0; j <= rows; j++) {
+        const y = j * step;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      if (pointer.active && !reduceMotion) {
+        const radius = 190;
+        const grad = ctx.createRadialGradient(
+          pointer.x,
+          pointer.y,
+          0,
+          pointer.x,
+          pointer.y,
+          radius
+        );
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(pointer.x - radius, pointer.y - radius, radius * 2, radius * 2);
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top, active: true };
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(draw);
+    };
+
+    const onLeave = () => {
+      pointer.active = false;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(draw);
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+    const parent = canvas.parentElement;
+    parent?.addEventListener('pointermove', onMove, { passive: true });
+    parent?.addEventListener('pointerleave', onLeave);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      parent?.removeEventListener('pointermove', onMove);
+      parent?.removeEventListener('pointerleave', onLeave);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="absolute inset-0 w-full h-full -z-20 pointer-events-none [mask-image:linear-gradient(180deg,#000_0,#000_42%,transparent_78%)]"
+    />
+  );
+}
+
+const BENEFITS = [
+  '100% In-House (Bukan Makelar)',
+  'Bebas Konsultasi & Free Mockup',
+  'Bahan Grade A Tidak Susut',
+  'Bisa Terbit Faktur Pajak Resmi CV',
+];
+
+const MACHINES_MINI = [
+  {
+    name: 'Bordir Komputer',
+    caption: 'Multi-Head Presisi',
+    img: '/images/workshop/mesin-bordir-tajima.jpg',
+  },
+  {
+    name: 'Sublime Printing',
+    caption: 'Full Color Anti-Luntur',
+    img: '/images/workshop/mesin-printing-sublim.jpg',
+  },
+  {
+    name: 'Jahit Garment',
+    caption: 'Overdeck & Rantai',
+    img: '/images/workshop/workshop-sewing.webp',
+  },
+];
 
 export default function HeroSection() {
   const [isMuted, setIsMuted] = useState(true);
@@ -105,45 +219,35 @@ export default function HeroSection() {
       videoRef.current.defaultMuted = false;
       videoRef.current.volume = 1.0;
       setIsMuted(false);
-      const playPromise = videoRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            setIsPlaying(true);
-          })
-          .catch(() => {
-            // Browser autoplay restrictions handled gracefully
-          });
-      }
+      videoRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {});
     }
   };
 
   const toggleMute = (e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
-    if (videoRef.current) {
-      if (isMuted) {
-        enableSound();
-      } else {
-        videoRef.current.muted = true;
-        setIsMuted(true);
-      }
+    if (!videoRef.current) return;
+    if (isMuted) {
+      enableSound();
+    } else {
+      videoRef.current.muted = true;
+      setIsMuted(true);
     }
   };
 
   const togglePlay = (e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-        setIsPlaying(false);
-      } else {
-        const playPromise = videoRef.current.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => setIsPlaying(true))
-            .catch(() => setIsPlaying(false));
-        }
-      }
+    if (!videoRef.current) return;
+    if (isPlaying) {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      videoRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
   };
 
@@ -152,277 +256,350 @@ export default function HeroSection() {
   )}`;
 
   return (
-    <section
-      id="beranda"
-      className="relative bg-white text-slate-900 pt-6 pb-14 sm:pt-10 sm:pb-16 lg:pt-14 lg:pb-20 border-b border-slate-200"
-    >
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
-          {/* Left Column: Copywriting & CTAs (Always 100% visible immediately!) */}
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
-            
-            {/* Tag / Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs sm:text-sm font-semibold">
-              <Sparkles className="w-4 h-4 text-blue-700 shrink-0" />
-              <span>Pabrik Konveksi Tangan Pertama di Cirebon</span>
-            </div>
+    <section id="beranda" className="relative">
+      {/* Cobalt Sky Panel with Arched Bottom Edge */}
+      <div className="cd-sky cd-on-sky pb-20 md:pb-28 lg:pb-32">
+        <SkyGridCanvas />
+        <div className="cd-rays" aria-hidden="true">
+          <div className="cd-third l">
+            <span className="cd-ray a" />
+            <span className="cd-ray b" />
+          </div>
+          <div className="cd-third r">
+            <span className="cd-ray a" />
+            <span className="cd-ray b" />
+          </div>
+        </div>
 
-            {/* Main Headline */}
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.2] text-slate-900">
-              Spesialis Produksi Seragam,{' '}
-              <span className="text-blue-700">
-                Jas Almamater & Jersey
-              </span>{' '}
-              Fasilitas Mesin Lengkap.
-            </h1>
+        {/* Centered Editorial Copy */}
+        <div className="cd-wrap relative z-10 flex flex-col items-center text-center pt-10 md:pt-14">
+          <p className="cd-pill cd-pill-sky mb-4">
+            <span className="cd-dot">
+              <Factory className="w-3 h-3 stroke-[2.2]" />
+            </span>
+            <span>Pabrik Konveksi Tangan Pertama · Cirebon</span>
+          </p>
 
-            {/* Sub-headline */}
-            <p className="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-              Dikerjakan langsung di pabrik sendiri dengan <strong>Mesin Bordir Komputer</strong>, <strong>Sablon DTF & Plastisol</strong>, <strong>Sublime Full Printing</strong>, serta puluhan line penjahitan industri. Jaminan tepat waktu, rapi, dan bergaransi resmi.
-            </p>
+          <h1 className="cd-display text-white max-w-[900px]">
+            Spesialis Produksi Seragam, Jas Almamater &amp; Jersey In-House
+          </h1>
 
-            {/* Quick Benefits Bullet Points */}
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 max-w-lg mx-auto lg:mx-0 pt-1 text-left">
-              <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>100% In-House (Bukan Makelar)</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Bebas Konsultasi & Free Mockup</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Bahan Grade A Tidak Susut</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Bisa Terbit Faktur Pajak Resmi CV</span>
-              </div>
-            </div>
+          <p className="text-[16px] md:text-[18px] leading-[1.55] text-[#EDF4FF] max-w-[640px] mt-5">
+            Dikerjakan langsung di workshop sendiri dengan Mesin Bordir Komputer,
+            Sablon DTF &amp; Plastisol, Sublime Full Printing, serta puluhan line
+            penjahitan industri. Jaminan tepat waktu, rapi, dan bergaransi resmi CV.
+          </p>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-3">
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm transition"
-              >
-                <WhatsAppIcon className="w-5 h-5 shrink-0" />
+          {/* Primary & Secondary Pill CTAs */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto mt-8">
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cd-btn cd-btn-ink"
+            >
+              <span className="inline-flex items-center gap-2">
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>Minta Penawaran Harga</span>
-              </a>
+              </span>
+              <span className="cd-disc">
+                <ArrowRight className="w-4 h-4 stroke-[1.75]" />
+              </span>
+            </a>
 
-              <a
-                href="#fasilitas"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm sm:text-base border border-slate-300 transition"
-              >
-                <Factory className="w-5 h-5 text-blue-700 shrink-0" />
-                <span>Lihat Fasilitas Mesin</span>
-                <ArrowRight className="w-4 h-4 shrink-0" />
-              </a>
-            </div>
-
-            {/* Social Proof Trust Quote */}
-            <div className="pt-2 flex items-center justify-center lg:justify-start gap-3 text-xs text-slate-500">
-              <div className="flex -space-x-2 overflow-hidden shrink-0">
-                <div className="w-7 h-7 rounded-full bg-blue-700 border-2 border-white flex items-center justify-center text-[9px] font-bold text-white">BEM</div>
-                <div className="w-7 h-7 rounded-full bg-slate-800 border-2 border-white flex items-center justify-center text-[9px] font-bold text-white">UGM</div>
-                <div className="w-7 h-7 rounded-full bg-blue-900 border-2 border-white flex items-center justify-center text-[9px] font-bold text-white">UI</div>
-                <div className="w-7 h-7 rounded-full bg-emerald-700 border-2 border-white flex items-center justify-center text-[9px] font-bold text-white">PLN</div>
-              </div>
-              <p>Dipercaya oleh <strong>180+</strong> Badan Eksekutif Mahasiswa, Organisasi & Perusahaan.</p>
-            </div>
+            <a href="#fasilitas" className="cd-btn cd-btn-secondary">
+              Lihat Fasilitas Mesin
+            </a>
           </div>
+        </div>
 
-          {/* Right Column: Hero Real Video Showcase */}
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              
-              {/* Main Card with Real Video Player */}
-              <div className="relative rounded-2xl bg-white border border-slate-200 p-2 sm:p-3 shadow-md overflow-hidden group">
-                <div
-                  onClick={toggleMute}
-                  className="relative aspect-video lg:h-[400px] w-full rounded-xl overflow-hidden bg-slate-900 cursor-pointer select-none"
-                >
-                  {/* Real Hero Video */}
-                  <video
-                    ref={videoRef}
-                    src="/videos/andhara-hero.mp4"
-                    autoPlay
-                    loop
-                    muted={isMuted}
-                    playsInline
-                    preload="metadata"
-                    poster="/images/workshop/workshop-sewing.webp"
-                    className="w-full h-full object-cover"
-                  />
+        {/* 3-Column Glass-Rimmed Stage Rising Out of the Arc */}
+        <div className="relative z-10 w-[min(1264px,calc(100%-32px))] md:w-[min(1264px,calc(100%-64px))] mx-auto mt-10 md:mt-12">
+          {/* Soft white halo behind glass cards */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -z-10 left-1/2 -top-12 -translate-x-1/2 w-[min(1040px,100%)] h-[320px] bg-[radial-gradient(closest-side,rgba(255,255,255,0.34),rgba(255,255,255,0))]"
+          />
 
-                  {/* Gradient Shadow Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30 pointer-events-none" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+            {/* Left Stack: In-House Assurance & Key Benefits (Desktop) */}
+            <div className="hidden lg:flex lg:col-span-3 flex-col gap-3 lg:mt-8 cd-rise cd-rise-d1">
+              <div className="cd-glass">
+                <div className="cd-face p-3.5 flex items-center gap-3">
+                  <span className="w-9 h-9 rounded-[10px] bg-[#1257E3] text-white grid place-items-center shrink-0">
+                    <ShieldCheck className="w-4.5 h-4.5" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[14px] font-semibold text-[#0B1220] truncate">
+                      100% In-House
+                    </p>
+                    <p className="text-[12.5px] text-[#5A6475] truncate">
+                      Bukan makelar / calo
+                    </p>
+                  </div>
+                  <span className="cd-status-ok text-[11.5px]">Resmi CV</span>
+                </div>
+              </div>
 
-                  {/* Live Factory Indicator Top Badge */}
-                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-slate-900/85 text-white backdrop-blur-md text-[10px] sm:text-[11px] font-bold border border-slate-700 pointer-events-none">
-                    <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-emerald-500" />
-                    </span>
-                    <span>Video Real Produksi</span>
+              <div className="cd-glass">
+                <div className="cd-face p-4 space-y-3.5">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-[#0B1220]/8">
+                    <p className="text-[14px] font-semibold text-[#0B1220]">
+                      Standar Produksi
+                    </p>
+                    <span className="cd-tag text-[11.5px]">Garansi</span>
                   </div>
 
-                  {/* Video Play / Mute Controls */}
-                  <div className="absolute top-2 right-2 sm:top-3 sm:right-3 flex items-center gap-1.5 z-20">
-                    <button
-                      type="button"
-                      onClick={togglePlay}
-                      className="p-1.5 sm:p-2 rounded-full bg-slate-900/85 hover:bg-slate-800 text-white backdrop-blur-md border border-slate-700 transition cursor-pointer"
-                      title={isPlaying ? 'Jeda Video' : 'Putar Video'}
-                      aria-label="Play/Pause"
-                    >
-                      {isPlaying ? <Pause className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={toggleMute}
-                      className={`p-1.5 sm:p-2 rounded-full backdrop-blur-md border transition cursor-pointer flex items-center justify-center ${
-                        isMuted
-                          ? 'bg-slate-900/85 text-white border-slate-700'
-                          : 'bg-emerald-600 text-white border-emerald-500 shadow-md'
-                      }`}
-                      title={isMuted ? 'Nyalakan Suara' : 'Bisukan Suara'}
-                      aria-label="Mute/Unmute"
-                    >
-                      {isMuted ? <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />}
-                    </button>
-                  </div>
-
-                  {/* Center Tap-to-Unmute Pill Banner (cleanly centered) */}
-                  {isMuted && (
-                    <button
-                      type="button"
-                      onClick={toggleMute}
-                      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-slate-900/90 hover:bg-slate-900 text-white font-bold text-[11px] sm:text-xs border border-slate-600 shadow-2xl backdrop-blur-md active:scale-95 transition-all cursor-pointer whitespace-nowrap"
-                    >
-                      <VolumeX className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-                      <span>Tap untuk Suara 🔊</span>
-                    </button>
-                  )}
-
-                  {/* Bottom Video Info Sleek Gradient Bar (unobtrusive, fully visible video) */}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-2.5 sm:p-3 pointer-events-none">
-                    <div className="flex items-center justify-between text-white">
-                      <div>
-                        <span className="text-[9px] sm:text-[10px] font-bold uppercase text-emerald-400 tracking-wider block">
-                          Pabrik Langsung
+                  <ul className="space-y-2.5">
+                    {BENEFITS.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-[13px] text-[#0B1220] leading-snug"
+                      >
+                        <span className="w-5 h-5 rounded-full bg-[#DCEBFD] text-[#1257E3] grid place-items-center shrink-0 mt-0.5">
+                          <Check className="w-3 h-3 stroke-[2.2]" />
                         </span>
-                        <h4 className="text-xs sm:text-sm font-bold text-white drop-shadow truncate">
-                          CV Andhara Konveksi
-                        </h4>
-                      </div>
-                      <span className="text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full bg-blue-600/90 text-white font-semibold backdrop-blur-sm border border-blue-400/30 shrink-0">
-                        Mesin In-House
-                      </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="pt-3 border-t border-[#0B1220]/8 flex items-center gap-2.5">
+                    <div className="flex -space-x-2 shrink-0">
+                      {['BEM', 'UGM', 'UI', 'PLN'].map((code) => (
+                        <span
+                          key={code}
+                          className="w-7 h-7 rounded-full bg-[#EEF2F8] text-[#1257E3] ring-2 ring-white grid place-items-center text-[9px] font-semibold"
+                        >
+                          {code}
+                        </span>
+                      ))}
                     </div>
+                    <p className="text-[12px] text-[#5A6475] leading-tight">
+                      Dipercaya <strong className="text-[#0B1220] font-semibold">180+</strong>{' '}
+                      kampus &amp; instansi
+                    </p>
                   </div>
                 </div>
+              </div>
+            </div>
 
-                {/* Machine Mini Preview Strip below Video */}
-                <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mt-2 sm:mt-2.5 pt-0.5">
-                  <div className="relative h-14 sm:h-18 rounded-lg overflow-hidden border border-slate-200 group/item">
-                    <Image
-                      src="/images/workshop/mesin-bordir-tajima.jpg"
-                      alt="Mesin Bordir Komputer"
-                      fill
-                      sizes="(max-width: 768px) 30vw, 150px"
-                      className="object-cover group-hover/item:scale-110 transition-transform"
-                    />
-                    <div className="absolute inset-0 bg-slate-900/40 flex items-end p-1">
-                      <span className="text-[9px] sm:text-[10px] font-bold text-white line-clamp-1">Bordir Komputer</span>
+            {/* Center Featured Glass Card: Real Factory Video Player */}
+            <div className="lg:col-span-6 cd-rise">
+              <div className="cd-glass">
+                <div className="cd-face p-2.5 sm:p-3">
+                  {/* Top Card Meta Header */}
+                  <div className="flex items-center justify-between gap-3 px-1.5 pb-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-8 h-8 rounded-[10px] bg-[#1257E3] text-white grid place-items-center shrink-0">
+                        <Factory className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[14px] font-semibold text-[#0B1220] truncate">
+                          Workshop CV Andhara Konveksi
+                        </p>
+                        <p className="text-[12px] text-[#5A6475] truncate">
+                          Rekaman proses produksi nyata · Cirebon
+                        </p>
+                      </div>
                     </div>
+                    <span className="cd-status-ok shrink-0">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#176B39]" />
+                      Real Pabrik
+                    </span>
                   </div>
 
-                  <div className="relative h-14 sm:h-18 rounded-lg overflow-hidden border border-slate-200 group/item">
-                    <Image
-                      src="/images/workshop/mesin-printing-sublim.jpg"
-                      alt="Mesin Sublime Printing"
-                      fill
-                      sizes="(max-width: 768px) 30vw, 150px"
-                      className="object-cover group-hover/item:scale-110 transition-transform"
+                  {/* Real Video Canvas */}
+                  <div
+                    onClick={toggleMute}
+                    className="relative aspect-video w-full rounded-[14px] overflow-hidden bg-[#0B1220] cursor-pointer select-none"
+                  >
+                    <video
+                      ref={videoRef}
+                      src="/videos/andhara-hero.mp4"
+                      autoPlay
+                      loop
+                      muted={isMuted}
+                      playsInline
+                      preload="metadata"
+                      poster="/images/workshop/workshop-sewing.webp"
+                      className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-slate-900/40 flex items-end p-1">
-                      <span className="text-[9px] sm:text-[10px] font-bold text-white line-clamp-1">Sublime Printing</span>
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220]/70 via-transparent to-[#0B1220]/20 pointer-events-none" />
+
+                    {/* Video Controls */}
+                    <div className="absolute top-3 right-3 flex items-center gap-1.5 z-20">
+                      <button
+                        type="button"
+                        onClick={togglePlay}
+                        className="w-9 h-9 rounded-full bg-[#0B1220]/75 hover:bg-[#0B1220] text-white backdrop-blur-md border border-white/20 grid place-items-center transition cursor-pointer"
+                        title={isPlaying ? 'Jeda Video' : 'Putar Video'}
+                        aria-label="Play/Pause"
+                      >
+                        {isPlaying ? (
+                          <Pause className="w-4 h-4" />
+                        ) : (
+                          <Play className="w-4 h-4" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={toggleMute}
+                        className={`w-9 h-9 rounded-full backdrop-blur-md border grid place-items-center transition cursor-pointer ${
+                          isMuted
+                            ? 'bg-[#0B1220]/75 hover:bg-[#0B1220] text-white border-white/20'
+                            : 'bg-[#1257E3] text-white border-white/30'
+                        }`}
+                        title={isMuted ? 'Nyalakan Suara' : 'Bisukan Suara'}
+                        aria-label="Mute/Unmute"
+                      >
+                        {isMuted ? (
+                          <VolumeX className="w-4 h-4" />
+                        ) : (
+                          <Volume2 className="w-4 h-4" />
+                        )}
+                      </button>
                     </div>
+
+                    {/* Clean Tap-to-Unmute Pill */}
+                    {isMuted && (
+                      <button
+                        type="button"
+                        onClick={toggleMute}
+                        className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0B1220]/85 hover:bg-[#0B1220] text-white text-[12.5px] font-medium border border-white/20 backdrop-blur-md transition cursor-pointer whitespace-nowrap"
+                      >
+                        <VolumeX className="w-3.5 h-3.5 text-[#DCEBFD]" />
+                        <span>Ketuk untuk nyalakan suara</span>
+                      </button>
+                    )}
                   </div>
 
-                  <div className="relative h-14 sm:h-18 rounded-lg overflow-hidden border border-slate-200 group/item">
-                    <Image
-                      src="/images/workshop/workshop-sewing.webp"
-                      alt="Lini Penjahitan"
-                      fill
-                      sizes="(max-width: 768px) 30vw, 150px"
-                      className="object-cover group-hover/item:scale-110 transition-transform"
-                    />
-                    <div className="absolute inset-0 bg-slate-900/40 flex items-end p-1">
-                      <span className="text-[9px] sm:text-[10px] font-bold text-white line-clamp-1">Jahit Garment</span>
-                    </div>
+                  {/* Mobile Benefits Compact Strip */}
+                  <div className="grid grid-cols-2 gap-2 mt-3 lg:hidden">
+                    {BENEFITS.map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-center gap-1.5 text-[11.5px] text-[#0B1220] bg-[#EEF2F8] px-2.5 py-1.5 rounded-lg"
+                      >
+                        <Check className="w-3.5 h-3.5 text-[#1257E3] shrink-0" />
+                        <span className="truncate">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Stack: Workshop Machine Previews (Desktop) */}
+            <div className="hidden lg:flex lg:col-span-3 flex-col gap-3 lg:mt-8 cd-rise cd-rise-d2">
+              <div className="cd-glass">
+                <div className="cd-face p-3.5 flex items-center gap-3">
+                  <span className="w-9 h-9 rounded-[10px] bg-[#1257E3] text-white grid place-items-center shrink-0">
+                    <Cpu className="w-4.5 h-4.5" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[14px] font-semibold text-[#0B1220] truncate">
+                      5 Line Mesin
+                    </p>
+                    <p className="text-[12.5px] text-[#5A6475] truncate">
+                      Bordir, Sublime, DTF, Jahit
+                    </p>
                   </div>
                 </div>
               </div>
 
+              <div className="cd-glass">
+                <div className="cd-face p-4 space-y-3">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-[#0B1220]/8">
+                    <p className="text-[14px] font-semibold text-[#0B1220]">
+                      Lini Produksi
+                    </p>
+                    <a
+                      href="#fasilitas"
+                      className="text-[12px] font-medium text-[#1257E3] hover:underline"
+                    >
+                      Lihat semua
+                    </a>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {MACHINES_MINI.map((m) => (
+                      <a
+                        key={m.name}
+                        href="#fasilitas"
+                        className="flex items-center gap-3 p-1.5 -mx-1.5 rounded-xl hover:bg-[#EEF2F8] transition-colors group"
+                      >
+                        <div className="relative w-12 h-10 rounded-[10px] overflow-hidden bg-[#EEF2F8] shrink-0 ring-1 ring-[#0B1220]/8">
+                          <Image
+                            src={m.img}
+                            alt={m.name}
+                            fill
+                            sizes="48px"
+                            className="object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[13.5px] font-semibold text-[#0B1220] truncate">
+                            {m.name}
+                          </p>
+                          <p className="text-[12px] text-[#5A6475] truncate">
+                            {m.caption}
+                          </p>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-
         </div>
+      </div>
 
-        {/* Counter Stats Section */}
-        <div className="mt-12 sm:mt-14 pt-8 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-center">
-          
-          {/* 1. Seragam Terproduksi */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition shadow-sm">
-            <div className="text-xl sm:text-3xl lg:text-4xl font-black text-blue-700">
-              <AnimatedCounter target={250000} suffix="+" duration={2800} />
-            </div>
-            <div className="text-[11px] sm:text-xs md:text-sm text-slate-600 font-medium mt-1">
-              Pcs Seragam Terproduksi
+      {/* Stats Strip Below the Sky Arc */}
+      <div className="cd-wrap -mt-6 md:-mt-8 relative z-20">
+        <div className="cd-tray">
+          <div className="cd-face !p-4 sm:!p-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4">
+              <div className="p-3 sm:p-4 text-center border-b border-r border-[#0B1220]/8 lg:border-b-0">
+                <div className="cd-fig text-[#1257E3]">
+                  <AnimatedCounter target={250000} suffix="+" duration={2200} />
+                </div>
+                <p className="text-[13px] text-[#5A6475] mt-1.5">
+                  Pcs Seragam Terproduksi
+                </p>
+              </div>
+
+              <div className="p-3 sm:p-4 text-center border-b border-[#0B1220]/8 lg:border-b-0 lg:border-r">
+                <div className="cd-fig text-[#1257E3]">
+                  <AnimatedCounter target={180} suffix="+" duration={2200} />
+                </div>
+                <p className="text-[13px] text-[#5A6475] mt-1.5">
+                  Kampus &amp; Instansi Mitra
+                </p>
+              </div>
+
+              <div className="p-3 sm:p-4 text-center border-r border-[#0B1220]/8">
+                <div className="cd-fig text-[#1257E3]">
+                  <AnimatedCounter target={100} suffix="%" duration={2200} />
+                </div>
+                <p className="text-[13px] text-[#5A6475] mt-1.5">
+                  Fasilitas Mesin In-House Sendiri
+                </p>
+              </div>
+
+              <div className="p-3 sm:p-4 text-center">
+                <div className="cd-fig text-[#1257E3]">
+                  <AnimatedCounter target={99.2} decimals={1} suffix="%" duration={2200} />
+                </div>
+                <p className="text-[13px] text-[#5A6475] mt-1.5">
+                  Jaminan On-Time Delivery
+                </p>
+              </div>
             </div>
           </div>
-
-          {/* 2. Kampus & Instansi Mitra */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition shadow-sm">
-            <div className="text-xl sm:text-3xl lg:text-4xl font-black text-blue-700">
-              <AnimatedCounter target={180} suffix="+" duration={2800} />
-            </div>
-            <div className="text-[11px] sm:text-xs md:text-sm text-slate-600 font-medium mt-1">
-              Kampus & Instansi Mitra
-            </div>
-          </div>
-
-          {/* 3. Fasilitas Mesin In-House */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition shadow-sm">
-            <div className="text-xl sm:text-3xl lg:text-4xl font-black text-blue-700">
-              <AnimatedCounter target={100} suffix="%" duration={2800} />
-            </div>
-            <div className="text-[11px] sm:text-xs md:text-sm font-bold text-blue-700 mt-0.5">
-              Milik Sendiri
-            </div>
-            <div className="text-[10px] sm:text-[11px] text-slate-500 font-medium">
-              Fasilitas Mesin In-House
-            </div>
-          </div>
-
-          {/* 4. On-Time Delivery */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition shadow-sm">
-            <div className="text-xl sm:text-3xl lg:text-4xl font-black text-blue-700">
-              <AnimatedCounter target={99.2} decimals={1} suffix="%" duration={2800} />
-            </div>
-            <div className="text-[11px] sm:text-xs md:text-sm text-slate-600 font-medium mt-1">
-              Jaminan On-Time Delivery
-            </div>
-          </div>
-
         </div>
-
       </div>
     </section>
   );

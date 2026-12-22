@@ -2,9 +2,8 @@
 
 import { useState } from 'react';
 import { COMPANY_INFO } from '@/data/andharaData';
-import ScrollReveal from '@/components/ScrollReveal';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
-import { Calculator, CheckCircle } from 'lucide-react';
+import { Calculator, Check, ArrowRight } from 'lucide-react';
 
 interface ProductOption {
   id: string;
@@ -89,25 +88,44 @@ export default function PriceEstimator() {
   const [selectedProductId, setSelectedProductId] = useState<string>('pdh');
   const [selectedFabricIndex, setSelectedFabricIndex] = useState<number>(0);
   const [quantity, setQuantity] = useState<number>(50);
+  const [quantityInput, setQuantityInput] = useState<string>('50');
 
   const currentProduct =
-    PRODUCT_OPTIONS.find((p) => p.id === selectedProductId) ||
-    PRODUCT_OPTIONS[0];
+    PRODUCT_OPTIONS.find((p) => p.id === selectedProductId) || PRODUCT_OPTIONS[0];
+
+  const updateQuantity = (val: number) => {
+    const safeVal = Math.max(currentProduct.minQty, val);
+    setQuantity(safeVal);
+    setQuantityInput(String(safeVal));
+  };
+
+  const handleManualInputChange = (raw: string) => {
+    const digitsOnly = raw.replace(/\D/g, '');
+    setQuantityInput(digitsOnly);
+    const parsed = Number(digitsOnly);
+    if (digitsOnly !== '' && parsed > 0) {
+      setQuantity(parsed);
+    }
+  };
+
+  const handleManualInputBlur = () => {
+    const parsed = Number(quantityInput);
+    if (!parsed || parsed < currentProduct.minQty) {
+      updateQuantity(currentProduct.minQty);
+    } else {
+      setQuantity(parsed);
+      setQuantityInput(String(parsed));
+    }
+  };
 
   const currentFabric =
     currentProduct.fabrics[selectedFabricIndex] || currentProduct.fabrics[0];
 
-  // Quantity Tier Discount Calculation
   let discountPerPcs = 0;
-  if (quantity >= 500) {
-    discountPerPcs = 12000;
-  } else if (quantity >= 250) {
-    discountPerPcs = 8000;
-  } else if (quantity >= 100) {
-    discountPerPcs = 5000;
-  } else if (quantity >= 50) {
-    discountPerPcs = 2000;
-  }
+  if (quantity >= 500) discountPerPcs = 12000;
+  else if (quantity >= 250) discountPerPcs = 8000;
+  else if (quantity >= 100) discountPerPcs = 5000;
+  else if (quantity >= 50) discountPerPcs = 2000;
 
   const pricePerPcs = Math.max(
     35000,
@@ -136,104 +154,145 @@ Mohon informasi jadwal antrean produksi & konsultasi desain mockupnya. Terima ka
   )}`;
 
   return (
-    <section id="kalkulator" className="py-20 bg-white text-slate-900 relative border-b border-slate-200 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Title */}
-        <ScrollReveal animation="fade-up" className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold uppercase tracking-wider">
-            <Calculator className="w-3.5 h-3.5 text-blue-700" />
-            <span>Transparan & Realistis</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900">
-            Simulasi Biaya & Estimasi Pemesanan
-          </h2>
-          <p className="text-slate-600 text-base sm:text-lg">
-            Dapatkan gambaran anggaran cepat untuk proposal kepanitiaan kampus atau pengadaan kantor. Makin banyak kuantitas, harga makin hemat!
+    <section id="kalkulator" className="cd-section">
+      <div className="cd-wrap">
+        {/* Heading Block */}
+        <div className="cd-hb">
+          <p className="cd-pill">
+            <span className="cd-dot">
+              <Calculator className="w-3 h-3 stroke-[2.2]" />
+            </span>
+            <span>Simulasi Biaya</span>
           </p>
-        </ScrollReveal>
 
-        {/* Calculator Main Box with Smooth Zoom-in */}
-        <ScrollReveal animation="zoom-in" duration={800} delay={150}>
-          <div className="mt-12 max-w-4xl mx-auto rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-10 shadow-sm">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              
-              {/* Input Controls (Left Column) */}
+          <h2 className="cd-h">
+            Hitung <em>Estimasi Anggaran</em> Secara Transparan
+          </h2>
+
+          <p className="cd-intro">
+            Dapatkan gambaran biaya cepat untuk proposal kepanitiaan kampus atau
+            pengadaan kantor. Makin banyak kuantitas, harga per pcs makin hemat.
+          </p>
+        </div>
+
+        {/* Main Calculator Tray */}
+        <div className="max-w-[960px] mx-auto cd-tray cd-wash">
+          <div className="cd-face">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+              {/* Left Controls */}
               <div className="lg:col-span-7 space-y-6">
-                {/* Product Select */}
+                {/* Step 1: Product */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                    1. Pilih Jenis Pakaian / Seragam:
+                  <label className="block text-[13px] font-medium text-[#5A6475] mb-2.5">
+                    1. Pilih jenis pakaian atau seragam
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    {PRODUCT_OPTIONS.map((prod) => (
-                      <button
-                        key={prod.id}
-                        onClick={() => {
-                          setSelectedProductId(prod.id);
-                          setSelectedFabricIndex(0);
-                        }}
-                        className={`p-2.5 rounded-lg text-left text-xs font-bold transition border cursor-pointer ${
-                          selectedProductId === prod.id
-                            ? 'bg-blue-700 text-white border-blue-700 shadow-sm'
-                            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
-                        }`}
-                      >
-                        <span className="line-clamp-2">{prod.name}</span>
-                      </button>
-                    ))}
+                    {PRODUCT_OPTIONS.map((prod) => {
+                      const isSelected = selectedProductId === prod.id;
+                      return (
+                        <button
+                          key={prod.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedProductId(prod.id);
+                            setSelectedFabricIndex(0);
+                            if (quantity < prod.minQty) {
+                              setQuantity(prod.minQty);
+                              setQuantityInput(String(prod.minQty));
+                            }
+                          }}
+                          className={`p-3 rounded-[14px] text-left text-[13px] font-medium transition-all cursor-pointer ${
+                            isSelected
+                              ? 'bg-[#1257E3] text-white shadow-[0_8px_18px_-6px_rgba(18,87,227,0.4)]'
+                              : 'bg-[#EEF2F8] text-[#0B1220] hover:bg-[#DCEBFD]/70'
+                          }`}
+                        >
+                          <span className="line-clamp-2 leading-snug">{prod.name}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
-                {/* Fabric Select */}
+                {/* Step 2: Fabric */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                    2. Pilih Varian Bahan Kain:
+                  <label
+                    htmlFor="fabric-select"
+                    className="block text-[13px] font-medium text-[#5A6475] mb-2"
+                  >
+                    2. Pilih varian bahan kain
                   </label>
                   <select
+                    id="fabric-select"
                     value={selectedFabricIndex}
                     onChange={(e) => setSelectedFabricIndex(Number(e.target.value))}
-                    className="w-full bg-white border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-700 transition"
+                    className="w-full h-12 bg-white border border-[#0B1220]/16 rounded-[14px] px-4 text-[14.5px] text-[#0B1220] focus:outline-none focus:border-[#1257E3] transition"
                   >
                     {currentProduct.fabrics.map((fabric, idx) => (
                       <option key={idx} value={idx}>
-                        {fabric.name} {fabric.addPrice > 0 ? `(+${formatRupiah(fabric.addPrice)})` : '(Termasuk)'}
+                        {fabric.name}{' '}
+                        {fabric.addPrice > 0
+                          ? `(+${formatRupiah(fabric.addPrice)})`
+                          : '(Termasuk)'}
                       </option>
                     ))}
                   </select>
                 </div>
 
-                {/* Quantity Slider */}
+                {/* Step 3: Quantity */}
                 <div>
-                  <div className="flex justify-between items-center mb-2">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                      3. Kuantitas Pemesanan:
-                    </label>
-                    <span className="text-lg font-black text-blue-700">
-                      {quantity} Pcs
-                    </span>
+                  <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
+                    <div>
+                      <label
+                        htmlFor="qty-manual"
+                        className="text-[13px] font-medium text-[#5A6475] block"
+                      >
+                        3. Kuantitas pemesanan
+                      </label>
+                      <span className="text-[11.5px] text-[#5A6475]">
+                        Minimal {currentProduct.minQty} pcs (ketik manual atau geser slider)
+                      </span>
+                    </div>
+
+                    <div className="inline-flex items-center gap-2 rounded-[12px] bg-white border border-[#0B1220]/16 focus-within:border-[#1257E3] px-3 h-10 transition-colors">
+                      <input
+                        id="qty-manual"
+                        type="text"
+                        inputMode="numeric"
+                        aria-label="Masukkan jumlah kuantitas pemesanan"
+                        value={quantityInput}
+                        onChange={(e) => handleManualInputChange(e.target.value)}
+                        onBlur={handleManualInputBlur}
+                        className="w-16 text-right font-[var(--ff-text)] text-[16px] font-semibold text-[#1257E3] tabular-nums bg-transparent focus:outline-none"
+                      />
+                      <span className="text-[13px] font-medium text-[#5A6475] select-none">
+                        Pcs
+                      </span>
+                    </div>
                   </div>
 
                   <input
+                    id="qty-range"
                     type="range"
+                    aria-label="Slider kuantitas pemesanan"
                     min={currentProduct.minQty}
                     max={1000}
                     step={5}
-                    value={quantity}
-                    onChange={(e) => setQuantity(Number(e.target.value))}
-                    className="w-full accent-blue-700 cursor-pointer h-2 bg-slate-200 rounded-lg"
+                    value={Math.min(1000, Math.max(currentProduct.minQty, quantity))}
+                    onChange={(e) => updateQuantity(Number(e.target.value))}
+                    className="w-full accent-[#1257E3] cursor-pointer h-2 bg-[#EEF2F8] rounded-full"
                   />
 
-                  {/* Preset quick buttons */}
-                  <div className="flex flex-wrap gap-2 mt-3">
+                  <div className="flex flex-wrap gap-1.5 mt-3">
                     {[24, 50, 100, 250, 500, 1000].map((preset) => (
                       <button
                         key={preset}
-                        onClick={() => setQuantity(preset)}
-                        className={`px-3 py-1 rounded-md text-xs font-bold transition border cursor-pointer ${
+                        type="button"
+                        onClick={() => updateQuantity(preset)}
+                        className={`h-8 px-3 rounded-full text-[12.5px] font-medium transition cursor-pointer tabular-nums ${
                           quantity === preset
-                            ? 'bg-blue-700 text-white border-blue-700'
-                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                            ? 'bg-[#0B1220] text-white'
+                            : 'bg-[#EEF2F8] text-[#5A6475] hover:text-[#0B1220]'
                         }`}
                       >
                         {preset} pcs
@@ -242,83 +301,98 @@ Mohon informasi jadwal antrean produksi & konsultasi desain mockupnya. Terima ka
                   </div>
 
                   {discountPerPcs > 0 && (
-                    <p className="text-xs text-emerald-700 font-semibold mt-2 flex items-center gap-1.5">
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
-                      Potongan tier kuantitas aktif: hemat {formatRupiah(discountPerPcs)}/pcs!
-                    </p>
+                    <div className="mt-3.5 inline-flex items-center gap-1.5 cd-status-ok">
+                      <Check className="w-3.5 h-3.5 stroke-[2.2]" />
+                      <span>
+                        Potongan tier aktif: hemat {formatRupiah(discountPerPcs)}/pcs
+                      </span>
+                    </div>
                   )}
                 </div>
               </div>
 
-              {/* Output Summary Card (Right Column) */}
-              <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between space-y-6 shadow-sm">
+              {/* Right Summary Well (.pn style) */}
+              <div className="lg:col-span-5 rounded-[16px] bg-[#EEF2F8] p-6 flex flex-col justify-between gap-6">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
-                    Rincian Simulasi
-                  </span>
-                  <h4 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">
-                    {currentProduct.name}
-                  </h4>
+                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#0B1220]/8">
+                    <span className="text-[12.5px] font-medium text-[#5A6475]">
+                      Rincian Simulasi
+                    </span>
+                    <span className="cd-tag bg-white text-[#0B1220]">Estimasi</span>
+                  </div>
 
-                  <div className="space-y-3 mt-4 text-xs sm:text-sm">
-                    <div className="flex justify-between text-slate-600">
-                      <span>Bahan:</span>
-                      <span className="font-semibold text-right text-slate-900 max-w-[160px] truncate">
+                  <h3 className="cd-title-sm mt-3.5">{currentProduct.name}</h3>
+
+                  <div className="space-y-2.5 mt-4 text-[13.5px]">
+                    <div className="flex justify-between gap-3">
+                      <span className="text-[#5A6475]">Bahan</span>
+                      <span className="font-medium text-right text-[#0B1220] truncate max-w-[180px]">
                         {currentFabric.name}
                       </span>
                     </div>
-                    <div className="flex justify-between text-slate-600">
-                      <span>Jumlah Order:</span>
-                      <span className="font-bold text-slate-900">{quantity} Pcs</span>
+                    <div className="flex justify-between gap-3">
+                      <span className="text-[#5A6475]">Jumlah order</span>
+                      <span className="font-semibold text-[#0B1220] tabular-nums">
+                        {quantity} Pcs
+                      </span>
                     </div>
-                    <div className="flex justify-between text-slate-600">
-                      <span>Aplikasi:</span>
-                      <span className="font-bold text-blue-700">Bordir / Sablon / Sublime</span>
+                    <div className="flex justify-between gap-3">
+                      <span className="text-[#5A6475]">Aplikasi</span>
+                      <span className="font-medium text-[#1257E3]">
+                        Bordir / Sablon / Sublime
+                      </span>
                     </div>
-                    
-                    <div className="pt-3 border-t border-slate-100 flex justify-between items-baseline">
-                      <span className="text-xs text-slate-500">Estimasi Per Pcs:</span>
-                      <span className="text-lg font-bold text-slate-900">
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-[#0B1220]/8 space-y-2">
+                    <div className="flex justify-between items-baseline text-[13.5px]">
+                      <span className="text-[#5A6475]">Estimasi per pcs</span>
+                      <span className="font-semibold text-[#0B1220] text-[16px] tabular-nums">
                         {formatRupiah(pricePerPcs)}
                       </span>
                     </div>
 
-                    <div className="pt-2 border-t border-slate-100 flex justify-between items-baseline">
-                      <span className="text-xs font-bold text-slate-700">Estimasi Total:</span>
-                      <span className="text-xl sm:text-2xl font-black text-blue-700">
-                        {formatRupiah(totalPrice)}
+                    <div className="pt-2">
+                      <span className="text-[12.5px] text-[#5A6475] block">
+                        Estimasi total biaya
                       </span>
+                      <div className="cd-fig text-[#1257E3] mt-0.5 tabular-nums">
+                        {formatRupiah(totalPrice)}
+                      </div>
                     </div>
 
-                    <div className="flex justify-between text-xs text-slate-500">
-                      <span>Uang Muka (DP 50%):</span>
-                      <span className="font-semibold text-slate-700">{formatRupiah(downPayment)}</span>
+                    <div className="flex justify-between text-[12.5px] text-[#5A6475] pt-1">
+                      <span>Uang muka (DP 50%)</span>
+                      <span className="font-medium text-[#0B1220] tabular-nums">
+                        {formatRupiah(downPayment)}
+                      </span>
                     </div>
                   </div>
                 </div>
 
-                {/* WhatsApp Action Button */}
                 <div>
                   <a
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition-all text-center"
+                    className="cd-btn cd-btn-ink w-full justify-between"
                   >
-                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                    <span>Kirim Rincian ke WhatsApp</span>
+                    <span className="inline-flex items-center gap-2">
+                      <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                      <span>Kirim Rincian ke WA</span>
+                    </span>
+                    <span className="cd-disc">
+                      <ArrowRight className="w-4 h-4" />
+                    </span>
                   </a>
-                  <p className="text-[11px] text-slate-500 text-center mt-2">
-                    *Harga acuan estimasi. Dihitung final berdasarkan tingkat detail desain bordir/sablon.
+                  <p className="text-[11.5px] text-[#5A6475] text-center mt-2.5">
+                    *Harga acuan estimasi. Final dihitung sesuai detail desain.
                   </p>
                 </div>
-
               </div>
-
             </div>
           </div>
-        </ScrollReveal>
-
+        </div>
       </div>
     </section>
   );

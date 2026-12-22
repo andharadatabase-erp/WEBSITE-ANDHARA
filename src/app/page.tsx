@@ -13,12 +13,19 @@ import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900">
-      {/* Sticky Header Navigation */}
+    <div id="top" className="min-h-screen flex flex-col bg-[#FCFCFE] text-[#0B1220] isolate">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-[#0B1220] focus:px-5 focus:py-3 focus:rounded-full focus:text-sm focus:font-medium focus:shadow-lg"
+      >
+        Lewati ke Konten Utama
+      </a>
+
+      {/* Fixed Floating Header Navigation */}
       <Navbar />
 
       {/* Main Content Area */}
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         {/* 1. Hero Section */}
         <HeroSection />
 
@@ -28,29 +35,29 @@ export default function Home() {
         {/* 3. In-House Manufacturing Facilities */}
         <FacilitySection />
 
-        {/* 3. Product Catalog */}
+        {/* 4. Product Catalog */}
         <ProductCatalog />
 
-        {/* 4. Fabric Material Guide */}
+        {/* 5. Fabric Material Guide */}
         <FabricGuide />
 
-        {/* 5. Cost Simulator Estimator */}
+        {/* 6. Cost Simulator Estimator */}
         <PriceEstimator />
 
-        {/* 6. Production & Delivery Workflow */}
+        {/* 7. Production & Delivery Workflow */}
         <WorkflowSection />
 
-        {/* 7. Real Portfolio & Testimonials */}
+        {/* 8. Real Portfolio & Testimonials */}
         <PortfolioSection />
 
-        {/* 8. Workshop Location & FAQ */}
+        {/* 9. Workshop Location, FAQ & Closing CTA */}
         <LocationSection />
       </main>
 
-      {/* Corporate Footer */}
+      {/* Editorial Footer with Sky Wordmark */}
       <Footer />
 
-      {/* Floating WhatsApp Action Button */}
+      {/* Floating WhatsApp Action Widget */}
       <FloatingWhatsApp />
     </div>
   );
