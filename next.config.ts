@@ -7,11 +7,6 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ['*.trycloudflare.com', 'localhost:3000', '192.168.1.2:3000'],
   images: {
     unoptimized: true,
-    localPatterns: [
-      {
-        pathname: '/images/**',
-      },
-    ],
   },
   turbopack: {
     rules: {
